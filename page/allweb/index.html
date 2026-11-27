@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="th" class="h-full">
 <head>
     <meta charset="UTF-8">
@@ -17,103 +17,408 @@
         }
     </script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 h-full flex flex-col font-sans antialiased transition-colors duration-200">
+    <style>
+        /* ปรับแต่ง Scrollbar ให้ดูสะอาดตา */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+        /* ซ่อน Scrollbar สำหรับแถบหมวดหมู่แนวนอนบนมือถือ */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    <!-- Top Navigation -->
-    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
+        /* ระบบธีมสีหลากหลาย (Color Themes) */
+        :root {
+            --rh-accent-start: #2563eb;
+            --rh-accent-end: #4f46e5;
+            --rh-accent-solid: #2563eb;
+            --rh-accent-hover: #1d4ed8;
+            --rh-surface-tint: rgba(248, 250, 252, 0.9);
+            --rh-pattern: none;
+        }
+        html[data-rh-theme="ocean"] {
+            --rh-accent-start: #0284c7;
+            --rh-accent-end: #0d9488;
+            --rh-accent-solid: #0284c7;
+            --rh-accent-hover: #0369a1;
+            --rh-surface-tint: #f0f9ff;
+            --rh-pattern: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08), transparent 45%), radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.08), transparent 45%);
+        }
+        html.dark[data-rh-theme="ocean"] {
+            --rh-surface-tint: #06131f;
+            --rh-pattern: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.14), transparent 45%), radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.12), transparent 45%);
+        }
+        html[data-rh-theme="sunset"] {
+            --rh-accent-start: #ea580c;
+            --rh-accent-end: #e11d48;
+            --rh-accent-solid: #ea580c;
+            --rh-accent-hover: #c2410c;
+            --rh-surface-tint: #fff7ed;
+            --rh-pattern: radial-gradient(circle at 12% 12%, rgba(249, 115, 22, 0.08), transparent 45%), radial-gradient(circle at 88% 15%, rgba(244, 63, 94, 0.08), transparent 45%);
+        }
+        html.dark[data-rh-theme="sunset"] {
+            --rh-surface-tint: #170b08;
+            --rh-pattern: radial-gradient(circle at 12% 12%, rgba(249, 115, 22, 0.14), transparent 45%), radial-gradient(circle at 88% 15%, rgba(244, 63, 94, 0.12), transparent 45%);
+        }
+        html[data-rh-theme="forest"] {
+            --rh-accent-start: #059669;
+            --rh-accent-end: #65a30d;
+            --rh-accent-solid: #059669;
+            --rh-accent-hover: #047857;
+            --rh-surface-tint: #f0fdf4;
+            --rh-pattern: radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.08), transparent 45%), radial-gradient(circle at 85% 18%, rgba(132, 204, 22, 0.08), transparent 45%);
+        }
+        html.dark[data-rh-theme="forest"] {
+            --rh-surface-tint: #06150e;
+            --rh-pattern: radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.14), transparent 45%), radial-gradient(circle at 85% 18%, rgba(132, 204, 22, 0.1), transparent 45%);
+        }
+        html[data-rh-theme="berry"] {
+            --rh-accent-start: #9333ea;
+            --rh-accent-end: #db2777;
+            --rh-accent-solid: #9333ea;
+            --rh-accent-hover: #7e22ce;
+            --rh-surface-tint: #faf5ff;
+            --rh-pattern: radial-gradient(circle at 14% 12%, rgba(168, 85, 247, 0.08), transparent 45%), radial-gradient(circle at 86% 16%, rgba(236, 72, 153, 0.08), transparent 45%);
+        }
+        html.dark[data-rh-theme="berry"] {
+            --rh-surface-tint: #13071c;
+            --rh-pattern: radial-gradient(circle at 14% 12%, rgba(168, 85, 247, 0.14), transparent 45%), radial-gradient(circle at 86% 16%, rgba(236, 72, 153, 0.12), transparent 45%);
+        }
+        body.rh-themed-body {
+            background-color: var(--rh-surface-tint);
+            background-image: var(--rh-pattern);
+        }
+        .rh-brand-gradient {
+            background-image: linear-gradient(135deg, var(--rh-accent-start), var(--rh-accent-end));
+        }
+        .rh-btn-primary {
+            background-color: var(--rh-accent-solid);
+        }
+        .rh-btn-primary:hover {
+            background-color: var(--rh-accent-hover);
+        }
+        .rh-accent-text {
+            color: var(--rh-accent-solid);
+        }
+        .rh-focus-ring:focus {
+            border-color: var(--rh-accent-solid);
+        }
+    </style>
+</head>
+<body class="rh-themed-body dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-full flex flex-col font-sans antialiased transition-colors duration-200 selection:bg-blue-500 selection:text-white">
+
+    <!-- Top Navigation (Glassmorphism & Sticky) -->
+    <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand & Status -->
+            <div class="flex items-center space-x-3.5 min-w-0 cursor-pointer" onclick="resetAllFilters()" title="กลับหน้าแรก / แสดงทั้งหมด">
+                <div class="w-10 h-10 rounded-xl rh-brand-gradient text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
                     <i class="fa-solid fa-layer-group text-lg"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <div class="flex items-center space-x-2">
-                        <h1 class="font-bold text-lg text-slate-900 dark:text-white leading-tight">ResourceHub</h1>
-                        <span id="syncStatus" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
-                            <span class="w-1.5 h-1.5 mr-1 bg-amber-500 rounded-full animate-pulse"></span> เชื่อมต่อ...
+                        <h1 class="font-extrabold text-lg text-slate-900 dark:text-white tracking-tight truncate">ResourceHub</h1>
+                        <span id="syncStatus" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 shrink-0">
+                            <span class="w-1.5 h-1.5 mr-1.5 bg-amber-500 rounded-full animate-pulse"></span> เชื่อมต่อ...
                         </span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">ศูนย์รวมกลุ่ม Facebook และคลังข้อมูลด่วน</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">ศูนย์รวมกลุ่มและคลังข้อมูลด่วน</p>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-3">
-                <!-- Sync Button Added -->
-                <button onclick="manualSyncData()" title="ซิงค์ข้อมูลล่าสุด" class="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl border border-slate-200 dark:border-slate-700 transition cursor-pointer flex items-center space-x-1.5">
-                    <i class="fa-solid fa-rotate text-sm" id="syncIcon"></i>
-                    <span class="text-xs font-semibold hidden sm:inline">ซิงค์ข้อมูล</span>
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-2 sm:space-x-2.5 shrink-0">
+                <!-- Color Theme Selector -->
+                <div class="relative" id="themePaletteWrapper">
+                    <button onclick="toggleThemePalette(event)" id="themePaletteBtn" title="เลือกธีมสีของเว็บ" class="h-10 px-2.5 sm:px-3 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200/80 dark:border-slate-700 transition cursor-pointer flex items-center space-x-1.5 active:scale-95">
+                        <i class="fa-solid fa-palette text-sm rh-accent-text"></i>
+                        <span class="text-xs font-semibold hidden xl:inline" id="currentThemeLabel">ธีมสี</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] opacity-60 hidden sm:inline"></i>
+                    </button>
+                    <div id="themePalettePopover" class="hidden absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-3 z-50">
+                        <div class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1 mb-2">เลือกธีมบรรยากาศ</div>
+                        <div class="space-y-1" id="themeOptionsList">
+                            <button onclick="setColorTheme('default')" data-theme-option="default" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 ring-2 ring-white dark:ring-slate-900 shadow-xs"></span>
+                                    <span>Royal Blue (เริ่มต้น)</span>
+                                </span>
+                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 hidden check-icon"></i>
+                            </button>
+                            <button onclick="setColorTheme('ocean')" data-theme-option="ocean" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-gradient-to-br from-sky-600 to-teal-600 ring-2 ring-white dark:ring-slate-900 shadow-xs"></span>
+                                    <span>Ocean Breeze (ทะเลมิ้นต์)</span>
+                                </span>
+                                <i class="fa-solid fa-check text-sky-600 dark:text-sky-400 hidden check-icon"></i>
+                            </button>
+                            <button onclick="setColorTheme('sunset')" data-theme-option="sunset" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-gradient-to-br from-orange-600 to-rose-600 ring-2 ring-white dark:ring-slate-900 shadow-xs"></span>
+                                    <span>Warm Sunset (ส้มอบอุ่น)</span>
+                                </span>
+                                <i class="fa-solid fa-check text-orange-600 dark:text-orange-400 hidden check-icon"></i>
+                            </button>
+                            <button onclick="setColorTheme('forest')" data-theme-option="forest" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-gradient-to-br from-emerald-600 to-lime-600 ring-2 ring-white dark:ring-slate-900 shadow-xs"></span>
+                                    <span>Emerald Forest (ป่าธรรมชาติ)</span>
+                                </span>
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 hidden check-icon"></i>
+                            </button>
+                            <button onclick="setColorTheme('berry')" data-theme-option="berry" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 ring-2 ring-white dark:ring-slate-900 shadow-xs"></span>
+                                    <span>Berry Neon (ม่วงชมพู)</span>
+                                </span>
+                                <i class="fa-solid fa-check text-purple-600 dark:text-purple-400 hidden check-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sync Button -->
+                <button onclick="manualSyncData()" title="ซิงค์ข้อมูลล่าสุด" class="h-10 px-3 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200/80 dark:border-slate-700 transition cursor-pointer flex items-center space-x-2 active:scale-95">
+                    <i class="fa-solid fa-rotate text-sm rh-accent-text" id="syncIcon"></i>
+                    <span class="text-xs font-semibold hidden md:inline">ซิงค์ข้อมูล</span>
                 </button>
+                
                 <!-- Dark Mode Toggle -->
-                <button onclick="toggleDarkMode()" id="darkModeToggle" title="สลับโหมดสว่าง/มืด" class="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+                <button onclick="toggleDarkMode()" id="darkModeToggle" title="สลับโหมดสว่าง/มืด" class="w-10 h-10 flex items-center justify-center bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200/80 dark:border-slate-700 transition cursor-pointer active:scale-95">
                     <i class="fa-solid fa-moon text-sm" id="darkModeIcon"></i>
                 </button>
-                <a href="admin.html" class="inline-flex items-center px-4 py-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
-                    <i class="fa-solid fa-gears mr-2 text-blue-400"></i> ไปหน้าจัดการ (Admin)
+
+                <!-- Admin Link -->
+                <a href="admin.html" class="h-10 inline-flex items-center px-3.5 sm:px-4 bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-gears sm:mr-2 text-blue-400 dark:text-white"></i>
+                    <span class="hidden sm:inline">หน้าจัดการ (Admin)</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Layout -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
-        
-        <!-- Sidebar / Category Filters -->
-        <aside class="w-full md:w-64 shrink-0 flex flex-col gap-4">
-            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-                <div class="relative mb-4">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-search text-xs"></i>
+    <!-- Hero Search & Quick Filter Bar (ค้นหาได้ทันทีจากด้านบนสุด) -->
+    <section class="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <!-- Big Search Input -->
+            <div class="relative max-w-3xl mx-auto">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none rh-accent-text">
+                    <i class="fa-solid fa-magnifying-glass text-base"></i>
+                </span>
+                <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="พิมพ์ค้นหาชื่อกลุ่ม, เว็บไซต์, คำอธิบาย หรือ #แท็ก ได้ทันที... (กด /)" class="w-full pl-11 pr-12 py-3.5 bg-slate-50 dark:bg-slate-800/90 border-2 border-slate-200/90 dark:border-slate-700 rounded-2xl text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none rh-focus-ring focus:bg-white dark:focus:bg-slate-800 shadow-xs transition">
+                <button id="clearSearchBtn" onclick="clearSearch()" title="ล้างคำค้นหา (Esc)" class="hidden absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                    <span class="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-1 rounded-lg font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-xmark"></i> ล้าง
                     </span>
-                    <input type="text" id="searchInput" oninput="filterResources()" placeholder="ค้นหาชื่อ, แท็ก..." class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </button>
+            </div>
+
+            <!-- Quick Filter Pills (ตัวกรองด่วน 1 คลิก: ทั้งหมด / รายการโปรด / แท็กยอดนิยม) -->
+            <div class="max-w-3xl mx-auto mt-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 shrink-0 mr-1">
+                    <i class="fa-solid fa-bolt text-amber-500 mr-1"></i>ทางลัด:
+                </span>
+                <button onclick="toggleFavoriteFilter()" id="favFilterBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>รายการโปรด</span>
+                    <span id="favCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">0</span>
+                </button>
+                <button onclick="toggleRecentFilter()" id="recentFilterBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fa-solid fa-clock-rotate-left text-blue-500"></i>
+                    <span>เข้าชมล่าสุด</span>
+                    <span id="recentCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">0</span>
+                </button>
+                <button onclick="openSuggestModal()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 hover:border-emerald-400">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>เสนอแหล่งข้อมูล</span>
+                </button>
+                <div id="popularTagsContainer" class="flex items-center gap-1.5 shrink-0">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Source Filter Pills (ตัวกรองตามแหล่งที่มา / ประเภทลิงก์อัตโนมัติ) -->
+            <div class="max-w-3xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 shrink-0 mr-1">
+                    <i class="fa-solid fa-filter text-indigo-500 mr-1"></i>แหล่งที่มา:
+                </span>
+                <button onclick="setSourceFilter('all')" id="src-all" class="source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-indigo-600 text-white border-indigo-600">ทั้งหมด</button>
+                <button onclick="setSourceFilter('facebook')" id="src-facebook" class="source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400"><i class="fa-brands fa-facebook mr-1"></i>Facebook</button>
+                <button onclick="setSourceFilter('github')" id="src-github" class="source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400"><i class="fa-brands fa-github mr-1"></i>GitHub</button>
+                <button onclick="setSourceFilter('youtube')" id="src-youtube" class="source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400"><i class="fa-brands fa-youtube mr-1"></i>YouTube</button>
+                <button onclick="setSourceFilter('docs')" id="src-docs" class="source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400"><i class="fa-solid fa-book-open mr-1"></i>Docs / คู่มือ</button>
+                <button onclick="setSourceFilter('other')" id="src-other" class="source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400"><i class="fa-solid fa-globe mr-1"></i>เว็บทั่วไป</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 items-start">
+        
+        <!-- Sidebar / Category Filters (Sticky on Desktop) -->
+        <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 flex flex-col gap-4">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <!-- Category Header & Expand/Collapse All -->
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-tree text-blue-500"></i> เลือกหมวดหมู่
+                    </h3>
+                    <button onclick="toggleAllCategories()" id="toggleAllCatsBtn" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-semibold cursor-pointer">
+                        ขยาย/ย่อทั้งหมด
+                    </button>
                 </div>
 
-                <h3 class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">โครงสร้างหมวดหมู่</h3>
-                <div id="categoryFilters" class="space-y-1">
+                <!-- Category Tree -->
+                <div id="categoryFilters" class="space-y-1 max-h-[60vh] overflow-y-auto pr-1">
                     <!-- Populated dynamically -->
                 </div>
             </div>
         </aside>
 
         <!-- Resources Section -->
-        <div class="flex-1 flex flex-col gap-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
-                <div>
-                    <h2 id="currentCategoryTitle" class="text-base font-bold text-slate-800 dark:text-white">ทั้งหมด (All Resources)</h2>
-                    <p id="currentCategoryDesc" class="text-xs text-slate-500 dark:text-slate-400">แสดงรายการแหล่งข้อมูลทั้งหมดตามโครงสร้าง</p>
+        <div class="flex-1 w-full min-w-0 flex flex-col gap-4">
+            
+            <!-- Header Bar, Breadcrumb & View Controls -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 bg-white dark:bg-slate-900 p-4 sm:px-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="min-w-0">
+                    <!-- Breadcrumb Navigation -->
+                    <nav id="categoryBreadcrumb" class="flex items-center flex-wrap gap-1.5 text-xs text-slate-400 dark:text-slate-500 mb-1">
+                        <!-- Populated dynamically -->
+                    </nav>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h2 id="currentCategoryTitle" class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">ทั้งหมด (All Resources)</h2>
+                        <span id="resultCountBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
+                            0 รายการ
+                        </span>
+                        <span id="filterSummaryText" class="text-xs text-slate-500 dark:text-slate-400"></span>
+                        <button id="clearAllFiltersInlineBtn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">
+                            <i class="fa-solid fa-xmark-circle mr-0.5"></i>ล้างตัวกรองทั้งหมด
+                        </button>
+                    </div>
+                    <p id="currentCategoryDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">แสดงรายการแหล่งข้อมูลทั้งหมดตามโครงสร้าง</p>
                 </div>
-                <div class="flex items-center space-x-2">
-                    <span class="text-xs text-slate-500 dark:text-slate-400">เรียงตาม:</span>
-                    <select id="sortBy" onchange="filterResources()" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="newest">เพิ่มล่าสุด</option>
-                        <option value="title">ชื่อ (A-Z)</option>
+                
+                <!-- View Mode & Sort Controls -->
+                <div class="flex items-center space-x-2 shrink-0 self-start sm:self-center">
+                    <!-- View Switcher (แบบจัดกลุ่ม vs แบบรวมทั้งหมด) -->
+                    <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700" title="เปลี่ยนรูปแบบการแสดงผล">
+                        <button onclick="setViewMode('grouped')" id="viewGroupedBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs">
+                            <i class="fa-solid fa-folder-open"></i><span class="hidden sm:inline">แยกหมวด</span>
+                        </button>
+                        <button onclick="setViewMode('flat')" id="viewFlatBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+                            <i class="fa-solid fa-grip"></i><span class="hidden sm:inline">รวมการ์ด</span>
+                        </button>
+                    </div>
+
+                    <!-- Sort Control -->
+                    <select id="sortBy" onchange="filterResources()" aria-label="เรียงลำดับ" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer transition">
+                        <option value="newest">ล่าสุด</option>
+                        <option value="title">ชื่อ (ก-ฮ / A-Z)</option>
                     </select>
                 </div>
             </div>
 
             <!-- Grid or Tree View -->
-            <div id="resourceGrid" class="space-y-6">
+            <div id="resourceGrid" class="space-y-5">
                 <!-- Cards populated by JS -->
             </div>
 
-            <!-- Empty State -->
-            <div id="emptyState" class="hidden flex flex-col items-center justify-center p-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-center my-6">
-                <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-full flex items-center justify-center text-xl mb-4">
-                    <i class="fa-solid fa-folder-open"></i>
+            <!-- Empty State (Improved with Reset Filter Button) -->
+            <div id="emptyState" class="hidden flex flex-col items-center justify-center p-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-center my-2 shadow-sm">
+                <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
-                <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200">ไม่พบรายการข้อมูลในหมวดนี้</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">คุณสามารถเพิ่มหมวดหมู่หรือรายการลิงก์ได้ที่หน้าจัดการ (Admin)</p>
+                <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">ไม่พบรายการข้อมูลที่ตรงเงื่อนไข</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-md">ลองเปลี่ยนคำค้นหา ล้างตัวกรอง หรือเพิ่มรายการลิงก์ใหม่ได้ที่หน้าจัดการ (Admin)</p>
+                <button onclick="resetAllFilters()" class="mt-5 inline-flex items-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer active:scale-95">
+                    <i class="fa-solid fa-rotate-left mr-2"></i> แสดงข้อมูลทั้งหมด
+                </button>
             </div>
         </div>
 
     </main>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 dark:bg-slate-800 text-white text-xs px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <!-- Back to Top Floating Button -->
+    <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="กลับขึ้นด้านบน" class="fixed bottom-6 left-6 z-40 w-11 h-11 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 cursor-pointer">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- Mobile Quick Category Drawer Button (ปุ่มลอยหมวดหมู่สำหรับหน้าจอมือถือ) -->
+    <button id="mobileCatFab" onclick="openMobileCategoryDrawer()" class="lg:hidden fixed bottom-6 left-20 z-40 h-11 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-full shadow-lg flex items-center gap-2 transition active:scale-95 cursor-pointer">
+        <i class="fa-solid fa-folder-tree"></i>
+        <span>หมวดหมู่</span>
+    </button>
+
+    <!-- Mobile Category Bottom Sheet Drawer -->
+    <div id="mobileCategoryDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div onclick="closeMobileCategoryDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+        <div class="fixed inset-x-0 bottom-0 max-h-[80vh] bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 p-5 shadow-2xl flex flex-col">
+            <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-3 shrink-0"></div>
+            <div class="flex items-center justify-between mb-3 shrink-0">
+                <h3 class="text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-folder-tree text-blue-600"></i> เลือกหมวดหมู่ด่วน
+                </h3>
+                <button onclick="closeMobileCategoryDrawer()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="mobileCategoryList" class="overflow-y-auto space-y-1 pr-1 flex-1">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Suggest Link / Report Issue Modal (เสนอแหล่งข้อมูลใหม่ / แจ้งลิงก์เสีย) -->
+    <div id="suggestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeSuggestModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 id="suggestModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">เสนอแหล่งข้อมูลใหม่</h3>
+                    <p id="suggestModalDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">สร้างข้อความสรุปเพื่อคัดลอกส่งให้ผู้ดูแลระบบ (Admin) ได้ทันที</p>
+                </div>
+                <button onclick="closeSuggestModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="suggestFormFields" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ชื่อกลุ่มหรือแหล่งข้อมูล *</label>
+                    <input type="text" id="suggestTitle" placeholder="เช่น กลุ่ม React Thailand" class="w-full px-3.5 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ลิงก์ (URL) *</label>
+                    <input type="url" id="suggestUrl" placeholder="https://..." class="w-full px-3.5 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">รายละเอียด / เหตุผลเพิ่มเติม</label>
+                    <textarea id="suggestNotes" rows="2" placeholder="ระบุหมวดหมู่ที่แนะนำ หรือรายละเอียดลิงก์เสีย..." class="w-full px-3.5 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ข้อความสรุปสำหรับส่งต่อให้ Admin</label>
+                <textarea id="suggestPreviewText" rows="5" readonly class="w-full px-3.5 py-2.5 text-xs bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none"></textarea>
+            </div>
+
+            <div class="mt-5 flex items-center justify-end gap-2">
+                <button onclick="generateSuggestionText()" class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>อัปเดตข้อความ
+                </button>
+                <button onclick="copySuggestionText()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1.5"></i>คัดลอกข้อความส่ง Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700/50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2.5">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
         <span id="toastMsg">คัดลอกลิงก์เรียบร้อย</span>
     </div>
 
@@ -142,6 +447,68 @@
         window.currentFilterCategory = 'all';
         // เก็บสถานะการเปิด-ปิดของหมวดหมู่ย่อย เพื่อไม่ให้หลุดหรือปิดเองตอนรีเรนเดอร์
         window.openCategoriesState = JSON.parse(localStorage.getItem('rh_open_cats') || '{}');
+        // เก็บรายการโปรด (ปักหมุดดาว) ในเครื่องผู้ใช้ เพื่อเข้าถึงลิงก์ที่ใช้บ่อยได้ทันที
+        window.favoriteIds = JSON.parse(localStorage.getItem('rh_favorites') || '[]');
+        window.onlyFavorites = false;
+        // เก็บประวัติการเข้าชมล่าสุด (Recent History) สูงสุด 10 รายการในเครื่องผู้ใช้
+        window.recentHistory = JSON.parse(localStorage.getItem('rh_recent_history') || '[]');
+        window.onlyRecent = false;
+        // ตัวกรองตามแหล่งที่มาอัตโนมัติ ('all' | 'facebook' | 'github' | 'youtube' | 'docs' | 'other')
+        window.sourceFilter = 'all';
+        // เก็บสถานะพับ/กางของการ์ดหมวดหมู่ในหน้าหลัก
+        window.collapsedSections = JSON.parse(localStorage.getItem('rh_collapsed_sections') || '{}');
+        window.viewMode = localStorage.getItem('rh_view_mode') || 'grouped'; // 'grouped' | 'flat'
+        window.colorTheme = localStorage.getItem('rh_color_theme') || 'default';
+
+        const themeNameMap = {
+            default: 'Royal Blue',
+            ocean: 'Ocean Breeze',
+            sunset: 'Warm Sunset',
+            forest: 'Emerald Forest',
+            berry: 'Berry Neon'
+        };
+
+        window.toggleThemePalette = function(event) {
+            if (event) event.stopPropagation();
+            const popover = document.getElementById('themePalettePopover');
+            if (popover) popover.classList.toggle('hidden');
+        };
+
+        window.setColorTheme = function(themeKey) {
+            const validTheme = themeNameMap[themeKey] ? themeKey : 'default';
+            window.colorTheme = validTheme;
+            localStorage.setItem('rh_color_theme', validTheme);
+            document.documentElement.setAttribute('data-rh-theme', validTheme);
+
+            const labelEl = document.getElementById('currentThemeLabel');
+            if (labelEl) labelEl.innerText = themeNameMap[validTheme];
+
+            document.querySelectorAll('.theme-opt-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-theme-option') === validTheme;
+                const checkIcon = btn.querySelector('.check-icon');
+                if (checkIcon) {
+                    if (isSelected) checkIcon.classList.remove('hidden');
+                    else checkIcon.classList.add('hidden');
+                }
+                if (isSelected) {
+                    btn.classList.add('bg-slate-100', 'dark:bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+                }
+            });
+
+            const popover = document.getElementById('themePalettePopover');
+            if (popover) popover.classList.add('hidden');
+            showToast(`เปลี่ยนเป็นธีม ${themeNameMap[validTheme]} แล้ว`, 'fa-palette', 'text-sky-400');
+        };
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('themePaletteWrapper');
+            const popover = document.getElementById('themePalettePopover');
+            if (wrapper && popover && !wrapper.contains(e.target)) {
+                popover.classList.add('hidden');
+            }
+        });
 
         const defaultCategories = {
             facebook_group: { label: "Facebook Groups", icon: "fa-users-rectangle", desc: "กลุ่ม Facebook ทั่วไป", parent: "" },
@@ -154,6 +521,353 @@
             { id: "res-1", title: "ชุมชนคนทำเว็บ Thailand", url: "https://facebook.com", category: "tech_groups", tags: ["Coding", "WebDev"], notes: "กลุ่มพูดคุยเรื่องเว็บ", createdAt: new Date().toISOString() },
             { id: "res-2", title: "Tailwind CSS Doc", url: "https://tailwindcss.com", category: "website", tags: ["CSS"], notes: "คู่มือ CSS", createdAt: new Date().toISOString() }
         ];
+
+        // จัดการรายการโปรด (Favorite)
+        window.toggleFavorite = function(id, event) {
+            if (event) event.stopPropagation();
+            const idx = window.favoriteIds.indexOf(id);
+            if (idx > -1) {
+                window.favoriteIds.splice(idx, 1);
+                showToast('นำออกจากรายการโปรดแล้ว', 'fa-star', 'text-slate-400');
+            } else {
+                window.favoriteIds.push(id);
+                showToast('เพิ่มในรายการโปรดแล้ว', 'fa-star', 'text-amber-400');
+            }
+            localStorage.setItem('rh_favorites', JSON.stringify(window.favoriteIds));
+            updateFavoriteBadge();
+            filterResources();
+        };
+
+        window.toggleFavoriteFilter = function() {
+            window.onlyFavorites = !window.onlyFavorites;
+            const btn = document.getElementById('favFilterBtn');
+            if (window.onlyFavorites) {
+                btn.className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-amber-50 dark:bg-amber-900/40 border-amber-400 text-amber-700 dark:text-amber-300 shadow-xs";
+            } else {
+                btn.className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400";
+            }
+            filterResources();
+        };
+
+        function updateFavoriteBadge() {
+            const badge = document.getElementById('favCountBadge');
+            if (badge) {
+                // นับเฉพาะ id ที่ยังมีอยู่ใน resources ปัจจุบัน
+                const validFavs = window.favoriteIds.filter(fid => window.resources.some(r => r.id === fid));
+                badge.innerText = validFavs.length;
+            }
+        }
+
+        // บันทึกและเปิดดูรายการที่เข้าชมล่าสุด (Recent / History)
+        window.recordRecentVisit = function(id) {
+            if (!id) return;
+            window.recentHistory = [id, ...window.recentHistory.filter(itemId => itemId !== id)].slice(0, 10);
+            localStorage.setItem('rh_recent_history', JSON.stringify(window.recentHistory));
+            updateRecentBadge();
+            if (window.onlyRecent) {
+                filterResources();
+            }
+        };
+
+        window.toggleRecentFilter = function() {
+            window.onlyRecent = !window.onlyRecent;
+            const btn = document.getElementById('recentFilterBtn');
+            if (window.onlyRecent) {
+                btn.className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-blue-50 dark:bg-blue-900/40 border-blue-400 text-blue-700 dark:text-blue-300 shadow-xs";
+            } else {
+                btn.className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400";
+            }
+            filterResources();
+        };
+
+        function updateRecentBadge() {
+            const badge = document.getElementById('recentCountBadge');
+            if (badge) {
+                const validRecent = window.recentHistory.filter(rid => window.resources.some(r => r.id === rid));
+                badge.innerText = validRecent.length;
+            }
+        }
+
+        // วิเคราะห์ประเภทแหล่งที่มาของ URL อัตโนมัติ
+        function detectSourceType(url = '') {
+            const lower = url.toLowerCase();
+            if (lower.includes('facebook.com') || lower.includes('fb.com') || lower.includes('fb.watch')) return 'facebook';
+            if (lower.includes('github.com') || lower.includes('gitlab.com')) return 'github';
+            if (lower.includes('youtube.com') || lower.includes('youtu.be')) return 'youtube';
+            if (lower.includes('docs.') || lower.includes('/docs') || lower.includes('developer.') || lower.includes('wiki')) return 'docs';
+            return 'other';
+        }
+
+        function getSourceMeta(sourceType) {
+            const map = {
+                facebook: { label: 'Facebook', icon: 'fa-brands fa-facebook', cls: 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400' },
+                github: { label: 'GitHub', icon: 'fa-brands fa-github', cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300' },
+                youtube: { label: 'YouTube', icon: 'fa-brands fa-youtube', cls: 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400' },
+                docs: { label: 'Docs', icon: 'fa-solid fa-book-open', cls: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400' },
+                other: { label: 'Web', icon: 'fa-solid fa-globe', cls: 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400' }
+            };
+            return map[sourceType] || map.other;
+        }
+
+        window.setSourceFilter = function(src) {
+            window.sourceFilter = src;
+            document.querySelectorAll('.source-pill').forEach(el => {
+                el.className = "source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400";
+            });
+            const activePill = document.getElementById(`src-${src}`);
+            if (activePill) {
+                activePill.className = "source-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-indigo-600 text-white border-indigo-600";
+            }
+            filterResources();
+        };
+
+        // พับ/กางแต่ละหมวดหมู่ในหน้าหลัก
+        window.toggleSectionCollapse = function(catKey, event) {
+            if (event) event.stopPropagation();
+            window.collapsedSections[catKey] = !window.collapsedSections[catKey];
+            localStorage.setItem('rh_collapsed_sections', JSON.stringify(window.collapsedSections));
+            filterResources();
+        };
+
+        // Batch Actions: คัดลอกลิงก์ทั้งหมดในหมวด / เปิดลิงก์ทั้งหมดในหมวด
+        window.copyCategoryLinks = function(catKey, items) {
+            if (!items || items.length === 0) {
+                showToast('ไม่มีลิงก์ในหมวดนี้ให้คัดลอก', 'fa-circle-info', 'text-amber-400');
+                return;
+            }
+            const catLabel = (window.categories[catKey] && window.categories[catKey].label) || catKey;
+            const text = `หมวดหมู่: ${catLabel}\n` + items.map((it, idx) => `${idx + 1}. ${it.title} - ${it.url}`).join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(`คัดลอกลิงก์ ${items.length} รายการแล้ว`)).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        };
+
+        window.openCategoryLinksBatch = function(items) {
+            if (!items || items.length === 0) return;
+            const limit = Math.min(items.length, 5);
+            items.slice(0, limit).forEach(it => {
+                window.open(it.url, '_blank', 'noopener,noreferrer');
+                recordRecentVisit(it.id);
+            });
+            if (items.length > 5) {
+                showToast(`เปิด ${limit} ลิงก์แรกแล้ว (จำกัดสูงสุด 5 แท็บต่อครั้ง)`, 'fa-arrow-up-right-from-square', 'text-blue-400');
+            } else {
+                showToast(`เปิดลิงก์ ${limit} รายการแล้ว`);
+            }
+        };
+
+        // ไฮไลต์คำค้นหาที่ตรงกัน
+        function highlightText(text, query) {
+            const safeText = escapeHtml(text || '');
+            const cleanQuery = (query || '').trim().replace(/^#/, '');
+            if (!cleanQuery) return safeText;
+            const escapedQuery = cleanQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return safeText.replace(regex, '<mark class="bg-amber-200 dark:bg-amber-500/30 text-slate-900 dark:text-amber-200 px-0.5 rounded">$1</mark>');
+        }
+
+        // เปิดหน้าต่างเสนอแหล่งข้อมูลใหม่ หรือ แจ้งลิงก์เสีย
+        window.openSuggestModal = function(mode = 'suggest', item = null) {
+            const modal = document.getElementById('suggestModal');
+            const titleEl = document.getElementById('suggestModalTitle');
+            const descEl = document.getElementById('suggestModalDesc');
+            const formFields = document.getElementById('suggestFormFields');
+
+            if (mode === 'report' && item) {
+                titleEl.innerText = 'แจ้งลิงก์เสีย / ข้อมูลคลาดเคลื่อน';
+                descEl.innerText = 'คัดลอกข้อความแจ้งปัญหาของรายการนี้ส่งให้ผู้ดูแลระบบ';
+                formFields.classList.add('hidden');
+                document.getElementById('suggestPreviewText').value =
+`[แจ้งลิงก์เสีย / อัปเดตข้อมูล - ResourceHub]
+• ชื่อรายการ: ${item.title}
+• หมวดหมู่: ${(window.categories[item.category] && window.categories[item.category].label) || item.category}
+• ลิงก์ปัจจุบัน: ${item.url}
+• สถานะที่พบ: ลิงก์เข้าไม่ได้ / กลุ่มปิด / ข้อมูลไม่ตรง`;
+            } else {
+                titleEl.innerText = 'เสนอแหล่งข้อมูลใหม่';
+                descEl.innerText = 'กรอกข้อมูลลิงก์ที่อยากแนะนำ แล้วคัดลอกส่งให้ผู้ดูแลระบบเพิ่มเข้าระบบ';
+                formFields.classList.remove('hidden');
+                document.getElementById('suggestTitle').value = '';
+                document.getElementById('suggestUrl').value = '';
+                document.getElementById('suggestNotes').value = '';
+                generateSuggestionText();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeSuggestModal = function() {
+            const modal = document.getElementById('suggestModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.generateSuggestionText = function() {
+            const t = document.getElementById('suggestTitle').value.trim() || '(ยังไม่ระบุชื่อ)';
+            const u = document.getElementById('suggestUrl').value.trim() || '(ยังไม่ระบุลิงก์)';
+            const n = document.getElementById('suggestNotes').value.trim() || '-';
+            document.getElementById('suggestPreviewText').value =
+`[เสนอแหล่งข้อมูลใหม่ - ResourceHub]
+• ชื่อ: ${t}
+• ลิงก์: ${u}
+• รายละเอียดเพิ่มเติม: ${n}`;
+        };
+
+        window.copySuggestionText = function() {
+            const txt = document.getElementById('suggestPreviewText').value;
+            if (!txt) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => showToast('คัดลอกข้อความสำหรับส่ง Admin แล้ว')).catch(() => fallbackCopy(txt));
+            } else {
+                fallbackCopy(txt);
+            }
+        };
+
+        // Mobile Category Drawer Controls
+        window.openMobileCategoryDrawer = function() {
+            const drawer = document.getElementById('mobileCategoryDrawer');
+            const mobileList = document.getElementById('mobileCategoryList');
+            const desktopList = document.getElementById('categoryFilters');
+            if (mobileList && desktopList) {
+                mobileList.innerHTML = desktopList.innerHTML;
+            }
+            drawer.classList.remove('hidden');
+        };
+
+        window.closeMobileCategoryDrawer = function() {
+            const drawer = document.getElementById('mobileCategoryDrawer');
+            if (drawer) drawer.classList.add('hidden');
+        };
+
+        // สลับโหมดการแสดงผล (แยกหมวดหมู่ vs รวมการ์ดทั้งหมด)
+        window.setViewMode = function(mode) {
+            window.viewMode = mode;
+            localStorage.setItem('rh_view_mode', mode);
+            const groupedBtn = document.getElementById('viewGroupedBtn');
+            const flatBtn = document.getElementById('viewFlatBtn');
+            const activeClass = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs";
+            const inactiveClass = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white";
+            
+            if (mode === 'grouped') {
+                groupedBtn.className = activeClass;
+                flatBtn.className = inactiveClass;
+            } else {
+                flatBtn.className = activeClass;
+                groupedBtn.className = inactiveClass;
+            }
+            filterResources();
+        };
+
+        // สร้างปุ่มแท็กยอดนิยมด้านบนเพื่อให้กดกรองได้ใน 1 คลิก
+        function renderPopularTags() {
+            const container = document.getElementById('popularTagsContainer');
+            if (!container) return;
+            const tagCounts = {};
+            window.resources.forEach(r => {
+                if (Array.isArray(r.tags)) {
+                    r.tags.forEach(t => {
+                        const clean = t.trim();
+                        if (clean) tagCounts[clean] = (tagCounts[clean] || 0) + 1;
+                    });
+                }
+            });
+            const topTags = Object.entries(tagCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6);
+
+            const currentSearch = document.getElementById('searchInput').value.trim().replace(/^#/, '').toLowerCase();
+
+            container.innerHTML = topTags.map(([tag]) => {
+                const isSelected = currentSearch === tag.toLowerCase();
+                return `<button onclick="filterByTag('${escapeHtml(tag)}')" class="shrink-0 px-2.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${isSelected ? 'bg-blue-600 text-white border-blue-600 font-semibold' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400'}">#${escapeHtml(tag)}</button>`;
+            }).join('');
+        }
+
+        // ฟังก์ชันเสริมสำหรับ UX (คีย์ลัดค้นหา, ปุ่มล้างคำค้น, ปุ่มกลับขึ้นบน)
+        window.handleSearchInput = function() {
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (input.value.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderPopularTags();
+            filterResources();
+        };
+
+        window.clearSearch = function() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            input.focus();
+            renderPopularTags();
+            filterResources();
+        };
+
+        window.resetAllFilters = function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            if (window.onlyFavorites) {
+                window.onlyFavorites = false;
+                document.getElementById('favFilterBtn').className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400";
+            }
+            if (window.onlyRecent) {
+                window.onlyRecent = false;
+                document.getElementById('recentFilterBtn').className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400";
+            }
+            if (window.sourceFilter !== 'all') {
+                setSourceFilter('all');
+            }
+            renderPopularTags();
+            selectCategory('all');
+        };
+
+        window.filterByTag = function(tag) {
+            const input = document.getElementById('searchInput');
+            if (input.value.trim().replace(/^#/, '').toLowerCase() === tag.toLowerCase()) {
+                clearSearch();
+                return;
+            }
+            input.value = tag;
+            document.getElementById('clearSearchBtn').classList.remove('hidden');
+            renderPopularTags();
+            filterResources();
+        };
+
+        window.toggleAllCategories = function() {
+            const allKeys = Object.keys(window.categories);
+            const anyClosed = allKeys.some(k => !window.openCategoriesState[k]);
+            allKeys.forEach(k => {
+                window.openCategoriesState[k] = anyClosed;
+            });
+            localStorage.setItem('rh_open_cats', JSON.stringify(window.openCategoriesState));
+            renderCategorySidebar();
+        };
+
+        // คีย์ลัด: กด "/" เพื่อโฟกัสช่องค้นหา, กด "Escape" เพื่อล้างคำค้นหา
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            } else if (e.key === 'Escape' && document.activeElement === document.getElementById('searchInput')) {
+                clearSearch();
+                document.getElementById('searchInput').blur();
+            }
+        });
+
+        // แสดงปุ่ม Back to Top เมื่อเลื่อนหน้าจอลง
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 300) {
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
 
         window.toggleDarkMode = function() {
             const htmlEl = document.documentElement;
@@ -179,6 +893,8 @@
                 document.documentElement.classList.remove('dark');
                 if (iconEl) iconEl.className = 'fa-solid fa-moon text-sm';
             }
+            setColorTheme(window.colorTheme);
+            setViewMode(window.viewMode);
         }
 
         async function init() {
@@ -188,12 +904,24 @@
                 db = getFirestore(app);
                 const auth = getAuth(app);
                 await signInAnonymously(auth);
-                document.getElementById('syncStatus').innerHTML = `<span class="w-1.5 h-1.5 mr-1 bg-emerald-400 rounded-full"></span> ซิงค์แล้ว`;
+                document.getElementById('syncStatus').innerHTML = `<span class="w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full"></span> ซิงค์แล้ว`;
+                document.getElementById('syncStatus').className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100/80 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 shrink-0";
                 startListeners();
             } catch (err) {
                 console.warn("Offline user mode:", err);
+                document.getElementById('syncStatus').innerHTML = `<span class="w-1.5 h-1.5 mr-1.5 bg-slate-400 rounded-full"></span> ออฟไลน์`;
+                document.getElementById('syncStatus').className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0";
                 loadLocalFallback();
             }
+        }
+
+        function refreshUI() {
+            updateFavoriteBadge();
+            updateRecentBadge();
+            renderPopularTags();
+            renderCategorySidebar();
+            updateBreadcrumb();
+            filterResources();
         }
 
         function startListeners() {
@@ -207,8 +935,7 @@
                 } else {
                     window.categories = cats;
                 }
-                renderCategorySidebar();
-                filterResources();
+                refreshUI();
             });
 
             onSnapshot(collection(db, 'artifacts', appId, 'resources'), snap => {
@@ -221,8 +948,7 @@
                 } else {
                     window.resources = res;
                 }
-                renderCategorySidebar();
-                filterResources();
+                refreshUI();
             });
         }
 
@@ -243,8 +969,7 @@
                     resSnap.forEach(d => { res.push({ id: d.id, ...d.data() }); });
                     if (res.length > 0) window.resources = res;
 
-                    renderCategorySidebar();
-                    filterResources();
+                    refreshUI();
                 }
                 setTimeout(() => {
                     syncIcon.classList.remove('fa-spin');
@@ -261,8 +986,50 @@
             window.categories = savedCats ? JSON.parse(savedCats) : defaultCategories;
             const savedRes = localStorage.getItem('rh_admin_resources');
             window.resources = savedRes ? JSON.parse(savedRes) : defaultResources;
-            renderCategorySidebar();
-            filterResources();
+            refreshUI();
+        }
+
+        // คำนวณจำนวนรายการรวมหมวดย่อยทั้งหมดสำหรับแสดงใน Sidebar
+        function getTotalCategoryCount(parentKey) {
+            let count = window.resources.filter(r => r.category === parentKey).length;
+            for (const [k, v] of Object.entries(window.categories)) {
+                if (v.parent === parentKey) {
+                    count += getTotalCategoryCount(k);
+                }
+            }
+            return count;
+        }
+
+        // สร้าง Breadcrumb แสดงเส้นทางหมวดหมู่ที่กำลังดูอยู่
+        function updateBreadcrumb() {
+            const nav = document.getElementById('categoryBreadcrumb');
+            if (!nav) return;
+
+            if (window.currentFilterCategory === 'all') {
+                nav.innerHTML = `<span class="text-blue-600 dark:text-blue-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-house text-[10px]"></i> หน้าหลัก</span>`;
+                return;
+            }
+
+            const trail = [];
+            let curr = window.currentFilterCategory;
+            const visited = new Set();
+            while (curr && window.categories[curr] && !visited.has(curr)) {
+                visited.add(curr);
+                trail.unshift({ key: curr, label: window.categories[curr].label });
+                curr = window.categories[curr].parent;
+            }
+
+            let html = `<button onclick="selectCategory('all')" class="hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer flex items-center gap-1"><i class="fa-solid fa-house text-[10px]"></i> ทั้งหมด</button>`;
+            trail.forEach((item, index) => {
+                const isLast = index === trail.length - 1;
+                html += `<i class="fa-solid fa-chevron-right text-[9px] opacity-60"></i>`;
+                if (isLast) {
+                    html += `<span class="text-slate-700 dark:text-slate-200 font-semibold">${escapeHtml(item.label)}</span>`;
+                } else {
+                    html += `<button onclick="selectCategory('${item.key}')" class="hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">${escapeHtml(item.label)}</button>`;
+                }
+            });
+            nav.innerHTML = html;
         }
 
         window.renderCategorySidebar = function() {
@@ -273,52 +1040,64 @@
             const isAllActive = window.currentFilterCategory === 'all';
             const allBtn = document.createElement('button');
             allBtn.onclick = () => selectCategory('all');
-            allBtn.className = `w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition cursor-pointer ${isAllActive ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 font-semibold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
-            allBtn.innerHTML = `<div class="flex items-center space-x-2.5"><i class="fa-solid fa-border-all w-4 text-center ${isAllActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}"></i><span>ทั้งหมด</span></div><span class="px-2 py-0.5 rounded-full ${isAllActive ? 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${allCount}</span>`;
+            allBtn.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition cursor-pointer ${isAllActive ? 'bg-blue-600 text-white font-semibold shadow-sm shadow-blue-500/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 font-medium'}`;
+            allBtn.innerHTML = `
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-border-all w-4 text-center ${isAllActive ? 'text-white' : 'text-slate-400'}"></i>
+                    <span>ทั้งหมด</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isAllActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${allCount}</span>
+            `;
             container.appendChild(allBtn);
 
             const renderCategoryNode = (parentKey, level, parentContainer) => {
                 const subCats = Object.entries(window.categories).filter(([k, v]) => (v.parent || '') === parentKey);
                 subCats.forEach(([key, cat]) => {
-                    const count = window.resources.filter(r => r.category === key).length;
+                    const count = getTotalCategoryCount(key);
                     const isActive = window.currentFilterCategory === key;
                     const hasChildren = Object.values(window.categories).some(v => v.parent === key);
-                    const isOpen = window.openCategoriesState[key] === true; // ล็อคสถานะเปิด-ปิด
+                    const isOpen = window.openCategoriesState[key] === true;
 
                     const nodeWrapper = document.createElement('div');
-                    nodeWrapper.className = level > 0 ? 'ml-3 pl-2 border-l border-slate-200 dark:border-slate-800 space-y-1 mt-1' : 'space-y-1 mt-1';
+                    nodeWrapper.className = level > 0 ? 'ml-3 pl-2.5 border-l-2 border-slate-100 dark:border-slate-800 space-y-1 mt-1' : 'space-y-1 mt-1';
 
                     const row = document.createElement('div');
-                    row.className = `w-full flex items-center justify-between py-2 px-3 rounded-xl text-xs font-medium transition cursor-pointer ${isActive ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 font-semibold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                    row.className = `w-full flex items-center justify-between py-2 px-3 rounded-xl text-xs transition cursor-pointer ${isActive ? 'bg-blue-600 text-white font-semibold shadow-sm shadow-blue-500/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 font-medium'}`;
                     
                     const leftDiv = document.createElement('div');
-                    leftDiv.className = 'flex items-center space-x-2 truncate flex-1';
+                    leftDiv.className = 'flex items-center space-x-2.5 truncate flex-1 py-0.5';
                     leftDiv.onclick = (e) => {
                         e.stopPropagation();
+                        // ถ้ามีหมวดหมู่ย่อย ให้เปิดกางออกอัตโนมัติเมื่อกดเลือกหมวดหลัก
+                        if (hasChildren && !window.openCategoriesState[key]) {
+                            window.openCategoriesState[key] = true;
+                            localStorage.setItem('rh_open_cats', JSON.stringify(window.openCategoriesState));
+                        }
                         selectCategory(key);
                     };
 
                     leftDiv.innerHTML = `
-                        <i class="fa-solid ${cat.icon || 'fa-folder'} w-4 text-center shrink-0 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}"></i>
+                        <i class="fa-solid ${cat.icon || 'fa-folder'} w-4 text-center shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}"></i>
                         <span class="truncate">${escapeHtml(cat.label)}</span>
                     `;
 
                     const rightDiv = document.createElement('div');
-                    rightDiv.className = 'flex items-center space-x-2 shrink-0';
+                    rightDiv.className = 'flex items-center space-x-1.5 shrink-0';
 
                     const badge = document.createElement('span');
-                    badge.className = `px-2 py-0.5 rounded-full text-[10px] ${isActive ? 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`;
+                    badge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`;
                     badge.innerText = count;
                     rightDiv.appendChild(badge);
 
                     if (hasChildren) {
                         const toggleBtn = document.createElement('button');
-                        toggleBtn.className = 'w-6 h-6 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-lg transition';
+                        toggleBtn.title = "แสดง/ซ่อนหมวดหมู่ย่อย";
+                        toggleBtn.className = `w-6 h-6 flex items-center justify-center rounded-lg transition cursor-pointer ${isActive ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700'}`;
                         toggleBtn.innerHTML = `<i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" id="icon-${key}"></i>`;
                         
                         const childrenContainer = document.createElement('div');
                         childrenContainer.id = `children-${key}`;
-                        childrenContainer.className = `space-y-1 ${isOpen ? '' : 'hidden'}`; // คงสถานะเปิด/ปิดไม่ให้ยุบเอง
+                        childrenContainer.className = `space-y-1 ${isOpen ? '' : 'hidden'}`;
 
                         toggleBtn.onclick = (e) => {
                             e.stopPropagation();
@@ -326,7 +1105,6 @@
                             const icon = toggleBtn.querySelector('i');
                             icon.classList.toggle('rotate-180');
                             
-                            // บันทึกสถานะการเปิด/ปิดลง LocalStorage
                             window.openCategoriesState[key] = !childrenContainer.classList.contains('hidden');
                             localStorage.setItem('rh_open_cats', JSON.stringify(window.openCategoriesState));
                         };
@@ -351,8 +1129,9 @@
             renderCategoryNode('', 0, container);
         };
 
-        function selectCategory(key) {
+        window.selectCategory = function(key) {
             window.currentFilterCategory = key;
+            closeMobileCategoryDrawer();
             if (key === 'all') {
                 document.getElementById('currentCategoryTitle').innerText = 'ทั้งหมด (All Resources)';
                 document.getElementById('currentCategoryDesc').innerText = 'แสดงรายการแหล่งข้อมูลและกลุ่มทั้งหมดตามโครงสร้าง';
@@ -361,15 +1140,36 @@
                 document.getElementById('currentCategoryTitle').innerText = cat.label;
                 document.getElementById('currentCategoryDesc').innerText = cat.desc || 'แสดงรายการในหมวดหมู่นี้';
             }
+            updateBreadcrumb();
             renderCategorySidebar();
             filterResources();
-        }
+        };
 
         window.filterResources = function() {
             const searchTerm = document.getElementById('searchInput').value.toLowerCase();
             const sortBy = document.getElementById('sortBy').value;
 
             let filteredResources = [...window.resources];
+
+            // กรองรายการโปรด
+            if (window.onlyFavorites) {
+                filteredResources = filteredResources.filter(r => window.favoriteIds.includes(r.id));
+            }
+
+            // กรองรายการที่เข้าชมล่าสุด
+            if (window.onlyRecent) {
+                const recentSet = new Set(window.recentHistory);
+                filteredResources = filteredResources
+                    .filter(r => recentSet.has(r.id))
+                    .sort((a, b) => window.recentHistory.indexOf(a.id) - window.recentHistory.indexOf(b.id));
+            }
+
+            // กรองตามประเภทแหล่งที่มาอัตโนมัติ
+            if (window.sourceFilter && window.sourceFilter !== 'all') {
+                filteredResources = filteredResources.filter(r => detectSourceType(r.url) === window.sourceFilter);
+            }
+
+            // กรองตามหมวดหมู่
             if (window.currentFilterCategory !== 'all') {
                 const getSubCategoryKeys = (parentKey) => {
                     let keys = [parentKey];
@@ -384,21 +1184,134 @@
                 filteredResources = filteredResources.filter(r => targetKeys.includes(r.category));
             }
 
+            // กรองตามคำค้นหา
             if (searchTerm.trim() !== '') {
+                const cleanTerm = searchTerm.replace(/^#/, '');
                 filteredResources = filteredResources.filter(r => 
-                    r.title.toLowerCase().includes(searchTerm) ||
-                    (r.notes && r.notes.toLowerCase().includes(searchTerm)) ||
-                    (r.tags && r.tags.some(t => t.toLowerCase().includes(searchTerm)))
+                    r.title.toLowerCase().includes(cleanTerm) ||
+                    (r.notes && r.notes.toLowerCase().includes(cleanTerm)) ||
+                    (r.url && r.url.toLowerCase().includes(cleanTerm)) ||
+                    (r.tags && r.tags.some(t => t.toLowerCase().includes(cleanTerm)))
                 );
             }
 
-            filteredResources.sort((a, b) => {
-                if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
-                if (sortBy === 'title') return a.title.localeCompare(b.title, 'th');
-            });
+            // เรียงลำดับ (ยกเว้นโหมดเข้าชมล่าสุดที่เรียงตามลำดับการเปิดดูล่าสุด)
+            if (!window.onlyRecent) {
+                filteredResources.sort((a, b) => {
+                    if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
+                    if (sortBy === 'title') return a.title.localeCompare(b.title, 'th');
+                });
+            }
 
-            renderTreeView(filteredResources);
+            // อัปเดตตัวเลขจำนวนรายการที่พบและข้อความสรุปตัวกรอง
+            const totalCount = window.resources.length;
+            const hasActiveFilter = window.onlyFavorites || window.onlyRecent || window.sourceFilter !== 'all' || window.currentFilterCategory !== 'all' || searchTerm.trim() !== '';
+            document.getElementById('resultCountBadge').innerText = `${filteredResources.length} รายการ`;
+            document.getElementById('filterSummaryText').innerText = hasActiveFilter ? `(พบ ${filteredResources.length} จากทั้งหมด ${totalCount} รายการ)` : `(ทั้งหมด ${totalCount} รายการ)`;
+            const clearInlineBtn = document.getElementById('clearAllFiltersInlineBtn');
+            if (clearInlineBtn) {
+                if (hasActiveFilter) clearInlineBtn.classList.remove('hidden');
+                else clearInlineBtn.classList.add('hidden');
+            }
+
+            if (window.viewMode === 'flat') {
+                renderFlatGridView(filteredResources);
+            } else {
+                renderTreeView(filteredResources);
+            }
         };
+
+        function getDomainName(url) {
+            try {
+                const u = new URL(url);
+                return u.hostname.replace(/^www\./, '');
+            } catch {
+                return '';
+            }
+        }
+
+        // สร้างการ์ดแต่ละรายการ (ใช้ร่วมกันทั้งโหมดแยกหมวดและโหมดรวมการ์ด)
+        function buildResourceCard(item, showCategoryBadge = false) {
+            const domain = getDomainName(item.url);
+            const isFav = window.favoriteIds.includes(item.id);
+            const catObj = window.categories[item.category];
+            const searchQuery = document.getElementById('searchInput').value;
+            const srcMeta = getSourceMeta(detectSourceType(item.url));
+
+            const card = document.createElement('div');
+            card.className = "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl p-4 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between group relative";
+            
+            let tagsHtml = item.tags && item.tags.length > 0 
+                ? `<div class="flex flex-wrap gap-1.5 mt-3">` + item.tags.map(t => `<button onclick="filterByTag('${escapeHtml(t)}')" title="คลิกเพื่อกรองด้วยแท็ก #${escapeHtml(t)}" class="bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/40 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-300 text-[11px] px-2 py-0.5 rounded-md font-medium transition cursor-pointer">#${highlightText(t, searchQuery)}</button>`).join('') + `</div>` 
+                : '';
+
+            let catBadgeHtml = (showCategoryBadge && catObj)
+                ? `<button onclick="selectCategory('${item.category}')" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 mb-2 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition cursor-pointer"><i class="fa-solid ${catObj.icon || 'fa-folder'} text-[9px]"></i> ${escapeHtml(catObj.label)}</button>`
+                : '';
+
+            const safeItemJson = encodeURIComponent(JSON.stringify({ id: item.id, title: item.title, url: item.url, category: item.category }));
+
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center flex-wrap gap-1.5 mb-1.5">
+                                ${catBadgeHtml}
+                                <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md ${srcMeta.cls}">
+                                    <i class="${srcMeta.icon} text-[9px]"></i> ${srcMeta.label}
+                                </span>
+                            </div>
+                            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" onclick="recordRecentVisit('${item.id}')" class="block font-bold text-slate-800 dark:text-white text-sm leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                                ${highlightText(item.title, searchQuery)}
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="openSuggestModal('report', JSON.parse(decodeURIComponent('${safeItemJson}')))" title="แจ้งลิงก์เสีย" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 dark:text-slate-600 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition cursor-pointer">
+                                <i class="fa-solid fa-flag text-[11px]"></i>
+                            </button>
+                            <button onclick="toggleFavorite('${item.id}', event)" title="${isFav ? 'นำออกจากรายการโปรด' : 'ปักหมุดเป็นรายการโปรด'}" class="w-7 h-7 rounded-lg flex items-center justify-center transition cursor-pointer ${isFav ? 'text-amber-400 bg-amber-50 dark:bg-amber-900/30' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    ${domain ? `<div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center space-x-1 mb-2 truncate"><i class="fa-solid fa-link text-[9px]"></i><span class="truncate">${escapeHtml(domain)}</span></div>` : ''}
+                    <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">${item.notes ? highlightText(item.notes, searchQuery) : '<span class="italic opacity-60">ไม่มีคำอธิบายเพิ่มเติม</span>'}</p>
+                    ${tagsHtml}
+                </div>
+                <div class="pt-3 mt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <button onclick="copyLink('${escapeHtml(item.url)}')" class="px-2.5 py-1.5 rounded-lg text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-medium flex items-center space-x-1.5 transition cursor-pointer active:scale-95">
+                        <i class="fa-regular fa-copy"></i><span>คัดลอก</span>
+                    </button>
+                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" onclick="recordRecentVisit('${item.id}')" class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 bg-blue-600 text-white hover:bg-blue-700 rounded-lg text-xs font-semibold transition shadow-xs active:scale-95">
+                        <span>เปิดลิงก์</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            `;
+            return card;
+        }
+
+        // โหมดแสดงผลแบบรวมการ์ดทั้งหมดในตารางเดียว (ดูง่าย กวาดสายตาไว)
+        function renderFlatGridView(filteredRes) {
+            const container = document.getElementById('resourceGrid');
+            const emptyState = document.getElementById('emptyState');
+            container.innerHTML = '';
+
+            if (filteredRes.length === 0) {
+                emptyState.classList.remove('hidden');
+                container.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
+            filteredRes.forEach(item => {
+                grid.appendChild(buildResourceCard(item, true));
+            });
+            container.appendChild(grid);
+        }
 
         function renderTreeView(filteredRes) {
             const container = document.getElementById('resourceGrid');
@@ -419,6 +1332,7 @@
                 : [[window.currentFilterCategory, window.categories[window.currentFilterCategory]]];
 
             categoriesToDisplay.forEach(([catKey, catVal]) => {
+                if (!catVal) return;
                 const sectionEl = createCategorySectionHtml(catKey, catVal, filteredRes, 0);
                 if (sectionEl) {
                     container.appendChild(sectionEl);
@@ -437,69 +1351,63 @@
 
             if (catRes.length === 0 && !hasChildrenMatch) return null;
 
-            let levelBg = "bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 shadow-xs";
-            let accentBorder = "border-l-8 border-l-blue-600 dark:border-l-blue-500";
-            let iconBoxBg = "bg-blue-600 text-white shadow-md shadow-blue-500/30";
+            let levelBg = "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm";
+            let accentBorder = "border-l-4 border-l-blue-600 dark:border-l-blue-500";
+            let iconBoxBg = "bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60";
 
             if (level === 1) {
-                levelBg = "bg-slate-50 dark:bg-slate-850 border-2 border-indigo-200 dark:border-indigo-900/60 shadow-xs";
-                accentBorder = "border-l-8 border-l-indigo-600 dark:border-l-indigo-400";
-                iconBoxBg = "bg-indigo-600 text-white shadow-md shadow-indigo-500/30";
+                levelBg = "bg-slate-50/80 dark:bg-slate-900/60 border border-indigo-200/70 dark:border-indigo-900/50";
+                accentBorder = "border-l-4 border-l-indigo-500 dark:border-l-indigo-400";
+                iconBoxBg = "bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60";
             } else if (level >= 2) {
-                levelBg = "bg-slate-100 dark:bg-slate-850/90 border-2 border-emerald-200 dark:border-emerald-900/60 shadow-xs";
-                accentBorder = "border-l-8 border-l-emerald-600 dark:border-l-emerald-400";
-                iconBoxBg = "bg-emerald-600 text-white shadow-md shadow-emerald-500/30";
+                levelBg = "bg-white dark:bg-slate-900/90 border border-emerald-200/70 dark:border-emerald-900/50";
+                accentBorder = "border-l-4 border-l-emerald-500 dark:border-l-emerald-400";
+                iconBoxBg = "bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60";
             }
 
             const wrapper = document.createElement('div');
-            wrapper.className = `rounded-3xl p-6 transition-all ${levelBg} ${accentBorder} ${level > 0 ? 'ml-4 sm:ml-8 mt-4' : 'mb-4'}`;
+            wrapper.className = `rounded-2xl p-5 sm:p-6 transition-all ${levelBg} ${accentBorder} ${level > 0 ? 'ml-3 sm:ml-6 mt-4' : 'mb-5'}`;
+            const isSectionCollapsed = !!window.collapsedSections[key];
+            const encodedItems = encodeURIComponent(JSON.stringify(catRes.map(r => ({ id: r.id, title: r.title, url: r.url }))));
 
             wrapper.innerHTML = `
-                <div class="flex items-center space-x-4 mb-4">
-                    <span class="w-12 h-12 rounded-2xl ${iconBoxBg} flex items-center justify-center text-lg shrink-0">
-                        <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
-                    </span>
-                    <div>
-                        <div class="flex items-center space-x-3">
-                            <h4 class="font-extrabold text-slate-900 dark:text-white text-base">${escapeHtml(cat.label)}</h4>
-                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold">${catRes.length} ลิงก์</span>
+                <div class="flex items-start sm:items-center justify-between gap-3 flex-wrap">
+                    <div onclick="toggleSectionCollapse('${key}', event)" class="flex items-center space-x-3.5 min-w-0 cursor-pointer flex-1">
+                        <span class="w-11 h-11 rounded-xl ${iconBoxBg} flex items-center justify-center text-base shrink-0">
+                            <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-center space-x-2 flex-wrap">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base truncate">${escapeHtml(cat.label)}</h4>
+                                ${catRes.length > 0 ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">${catRes.length} ลิงก์</span>` : ''}
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200 ${isSectionCollapsed ? '-rotate-90' : ''}"></i>
+                            </div>
+                            ${cat.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(cat.desc)}</p>` : ''}
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(cat.desc || '')}</p>
                     </div>
+                    ${catRes.length > 0 ? `
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="copyCategoryLinks('${key}', JSON.parse(decodeURIComponent('${encodedItems}')))" title="คัดลอกลิงก์ทั้งหมดในหมวดนี้" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i><span class="hidden sm:inline">คัดลอกทั้งหมด</span>
+                        </button>
+                        <button onclick="openCategoryLinksBatch(JSON.parse(decodeURIComponent('${encodedItems}')))" title="เปิดลิงก์ในหมวดนี้ (สูงสุด 5 แท็บ)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-600 dark:text-blue-300 transition cursor-pointer flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i><span class="hidden sm:inline">เปิดลิงก์</span>
+                        </button>
+                    </div>` : ''}
                 </div>
             `;
 
-            if (catRes.length > 0) {
+            if (!isSectionCollapsed && catRes.length > 0) {
                 const grid = document.createElement('div');
-                grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 pt-4 border-t-2 border-slate-200/80 dark:border-slate-700/80";
+                grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800";
                 
                 catRes.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = "bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-xs hover:shadow-md transition flex flex-col justify-between group";
-                    
-                    let tagsHtml = item.tags && item.tags.length > 0 ? `<div class="flex flex-wrap gap-1.5 mt-2.5">` + item.tags.map(t => `<span class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] px-2.5 py-0.5 rounded font-semibold border border-slate-200 dark:border-slate-700">#${t}</span>`).join('') + `</div>` : '';
-
-                    card.innerHTML = `
-                        <div>
-                            <h3 class="font-bold text-slate-800 dark:text-white text-sm mb-1 line-clamp-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">${escapeHtml(item.title)}</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3">${item.notes ? escapeHtml(item.notes) : 'ไม่มีบันทึกย่อ'}</p>
-                            ${tagsHtml}
-                        </div>
-                        <div class="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <button onclick="copyLink('${item.url}')" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-medium flex items-center space-x-1 cursor-pointer">
-                                <i class="fa-regular fa-copy"></i><span>คัดลอก</span>
-                            </button>
-                            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 rounded-xl text-xs font-bold transition shadow-xs">
-                                <span>เปิดใช้งาน</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </div>
-                    `;
-                    grid.appendChild(card);
+                    grid.appendChild(buildResourceCard(item, false));
                 });
                 wrapper.appendChild(grid);
             }
 
-            if (children.length > 0) {
+            if (!isSectionCollapsed && children.length > 0) {
                 const subContainer = document.createElement('div');
                 subContainer.className = "mt-4 space-y-3";
                 children.forEach(([ck, cv]) => {
@@ -539,7 +1447,7 @@
         function showToast(msg, icon = 'fa-circle-check', color = 'text-emerald-400') {
             const t = document.getElementById('toast');
             document.getElementById('toastMsg').innerText = msg;
-            document.getElementById('toastIcon').className = `fa-solid ${icon} ${color}`;
+            document.getElementById('toastIcon').className = `fa-solid ${icon} ${color} text-sm`;
             t.classList.remove('translate-y-20', 'opacity-0');
             setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3000);
         }
