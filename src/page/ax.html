@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบสำรวจเป้าหมายทางการเงิน | KRUNGTHAI AXA LIFE - TEAM VICTORY9</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt & Sarabun for clean Thai legibility matching the form -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            prompt: ['Prompt', 'Sarabun', 'sans-serif'],
+            sarabun: ['Sarabun', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#0B1F4C',
+            navyMid: '#12387A',
+            axaBlue: '#0055B8',
+            axaBright: '#0078D4',
+            skyAccent: '#2699FB',
+            crimsonAccent: '#C81E3A',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- html2canvas & jsPDF for direct PNG and A4 PDF file downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background-color: #dcebf9;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(0, 120, 212, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(11, 31, 76, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 85% 86%, rgba(38, 153, 251, 0.16) 0%, transparent 40%);
+      color: #0b1f4c;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .survey-sheet {
+      position: relative;
+      background:
+        radial-gradient(circle at 96% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 94% 84%, rgba(0, 120, 212, 0.18) 0%, transparent 32%),
+        linear-gradient(180deg, #f7fbff 0%, #eaf4fd 38%, #e4f0fc 72%, #d8e9fa 100%);
+      box-shadow: 0 22px 54px rgba(11, 31, 76, 0.18), 0 4px 16px rgba(0, 85, 184, 0.1);
+      overflow: hidden;
+    }
+
+    .survey-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(0, 120, 212, 0.22) 1.6px, transparent 1.6px),
+        linear-gradient(90deg, transparent 0%, transparent 82%, rgba(0, 120, 212, 0.08) 92%, rgba(0, 120, 212, 0.16) 100%);
+      background-size: 32px 32px, 100% 100%;
+      opacity: 0.75;
+      z-index: 0;
+    }
+
+    .survey-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .line-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid #163269;
+      border-radius: 0;
+      padding: 4px 6px 5px;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      font-weight: 500;
+      color: #0b1f4c;
+      min-width: 0;
+      height: 32px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .line-input:focus {
+      outline: none;
+      border-bottom: 2px solid #0078d4;
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .line-input::placeholder {
+      color: #6b84ad;
+      font-weight: 400;
+      font-size: 0.8rem;
+    }
+
+    .pillar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      border: 2.5px solid #0b1f4c;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 1px 3px rgba(11, 31, 76, 0.12);
+    }
+
+    .pillar-card.is-selected {
+      background: rgba(255, 255, 255, 0.76);
+      border-color: #0078d4;
+      box-shadow: 0 8px 20px rgba(0, 120, 212, 0.16);
+    }
+
+    .pillar-card.is-selected .pillar-circle {
+      background: linear-gradient(135deg, #0078d4 0%, #0b1f4c 100%);
+      border-color: #0078d4;
+      color: #ffffff;
+    }
+
+    .pillar-circle-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1;
+      color: inherit;
+      padding: 0;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .pillar-circle-input::-webkit-outer-spin-button,
+    .pillar-circle-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .imp-btn-important {
+      border: 2px solid #0f2d68;
+      color: #0f2d68;
+      background-color: rgba(255, 255, 255, 0.88);
+      transition: all 0.16s ease;
+      line-height: 1.25;
+    }
+
+    .imp-btn-important:hover {
+      background-color: #e0f2fe;
+    }
+
+    .imp-btn-important.active {
+      background: linear-gradient(135deg, #0078d4 0%, #0b1f4c 100%);
+      border-color: #0078d4;
+      color: #ffffff;
+    }
+
+    .imp-btn-unimportant {
+      border: 2px solid #c81e3a;
+      color: #c81e3a;
+      background-color: rgba(255, 255, 255, 0.88);
+      transition: all 0.16s ease;
+      line-height: 1.25;
+    }
+
+    .imp-btn-unimportant:hover {
+      background-color: #ffe4e6;
+    }
+
+    .imp-btn-unimportant.active {
+      background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+      border-color: #be123c;
+      color: #ffffff;
+    }
+
+    .goal-row-badge {
+      width: 38px;
+      height: 36px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .goal-pill-input {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      height: 36px;
+      font-weight: 600;
+      color: #0b1f4c;
+      width: 100%;
+    }
+
+    .goal-pill-input:focus {
+      outline: none;
+      background-color: #f8fbff;
+      box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.22);
+    }
+
+    .poster-box-tab {
+      background: linear-gradient(90deg, #0b1f4c 0%, #16448e 78%, #1e62c4 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      padding: 7px 26px 7px 16px;
+      border-bottom-right-radius: 14px;
+      width: fit-content;
+    }
+
+    .victory9-badge {
+      background: linear-gradient(135deg, #08183b 0%, #154086 52%, #0078d4 100%);
+      border-radius: 6px;
+      transform: skewX(-10deg);
+    }
+
+    .victory9-badge > span {
+      display: inline-block;
+      transform: skewX(10deg);
+    }
+
+    .snapshot-field-box {
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: #0b1f4c;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .is-capturing-sheet {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+
+    .is-capturing-sheet .pillar-card {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .survey-wrapper {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .survey-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-3 px-2 sm:py-6 sm:px-6">
+
+  <!-- Top Utility Toolbar -->
+  <div class="no-print max-w-[920px] mx-auto mb-4 bg-white/95 backdrop-blur border border-blue-200/90 rounded-2xl shadow-md px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-navyDeep">
+      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>โหมดกรอกและเซฟเหมือนรูปเป๊ะ</span>
+      <span id="autoSaveBadge" class="hidden sm:inline-block text-[11px] bg-blue-50 text-axaBlue border border-blue-200 px-2 py-0.5 rounded-full">บันทึกอัตโนมัติ</span>
+      <span id="firestoreStatusBadge" class="text-[11px] bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-full">Firestore: กำลังเชื่อม...</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button type="button" id="btnSaveFirestore" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer">
+        <span>บันทึกขึ้น Firestore</span>
+      </button>
+      <button type="button" id="btnOpenHistory" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">
+        <span>ประวัติ</span>
+      </button>
+      <button type="button" id="btnAutoCalc" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-skyAccent hover:bg-axaBright text-white shadow-sm transition cursor-pointer">
+        <span>คำนวณอัตโนมัติ</span>
+      </button>
+      <button type="button" id="btnCopySummary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-navyMid hover:bg-navyDeep text-white shadow-sm transition cursor-pointer">
+        <span>คัดลอกสรุป</span>
+      </button>
+      <button type="button" id="btnPreviewSummary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-navyDeep border border-blue-200 transition cursor-pointer">
+        <span>ดูสรุป</span>
+      </button>
+      <button type="button" id="btnPrintPdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+        <span>พิมพ์ / PDF</span>
+      </button>
+      <button type="button" id="btnSavePng" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+        <span>เซฟเป็นรูป (PNG)</span>
+      </button>
+      <button type="button" id="btnSavePdfFile" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">
+        <span>เซฟเป็น PDF</span>
+      </button>
+      <button type="button" id="btnResetForm" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-crimsonAccent border border-rose-200 transition cursor-pointer">
+        <span>ล้างข้อมูล</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div
+    id="toastBanner"
+    class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navyDeep text-white px-4 py-3 rounded-2xl shadow-xl border border-sky-400/40 text-sm font-medium items-center gap-2.5"
+    role="status"
+  >
+    <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span id="toastMessage">ดำเนินการเรียบร้อยแล้ว</span>
+  </div>
+
+  <!-- Main Poster-Matched Survey Sheet -->
+  <main class="survey-wrapper max-w-[920px] mx-auto">
+    <form id="financialSurveyForm" class="survey-sheet rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-9 border border-blue-200/80" onsubmit="return false;">
+      <div class="survey-content space-y-5">
+
+        <!-- 1. HEADER -->
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="pt-0.5">
+            <h1 class="text-3xl sm:text-[42px] font-black tracking-tight text-[#071940] leading-tight">
+              แบบสำรวจเป้าหมายทางการเงิน
+            </h1>
+          </div>
+
+          <div class="self-start sm:self-end flex flex-col items-center sm:items-end shrink-0">
+            <div class="flex items-stretch gap-1">
+              <div class="w-14 h-14 sm:w-[60px] sm:h-[60px] bg-[#00A5E7] rounded-[4px] flex flex-col items-center justify-center text-white px-1">
+                <svg class="w-9 h-7" viewBox="0 0 64 48" fill="none">
+                  <path d="M8 28C16 14 32 8 52 10C44 17 36 22 26 25C35 25 43 23 50 19C43 29 31 35 16 36C11 36 7 33 8 28Z" fill="#FFFFFF" />
+                  <circle cx="42" cy="15" r="2.5" fill="#00A5E7" />
+                </svg>
+                <span class="text-[9px] font-semibold tracking-tight leading-none mt-0.5">Krungthai</span>
+              </div>
+
+              <div class="w-14 h-14 sm:w-[60px] sm:h-[60px] bg-[#00008F] rounded-[4px] flex items-center justify-center text-white px-1">
+                <span class="text-xl sm:text-2xl font-black tracking-wider italic select-none">AXA</span>
+              </div>
+            </div>
+            <p class="text-[10px] font-extrabold tracking-[0.14em] text-[#071940] mt-1 uppercase">
+              KRUNGTHAI AXA LIFE
+            </p>
+          </div>
+        </header>
+
+        <!-- 2. PERSONAL INFO SECTION -->
+        <section aria-label="ข้อมูลส่วนตัวและการเงินเบื้องต้น" class="space-y-2.5 text-[14px] sm:text-[15px] font-medium text-[#071940]">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-6 flex items-end gap-2">
+              <label for="fullName" class="whitespace-nowrap shrink-0">ชื่อ-สกุล</label>
+              <input id="fullName" name="fullName" type="text" class="line-input flex-1" />
+            </div>
+            <div class="md:col-span-2 flex items-end gap-2">
+              <label for="age" class="whitespace-nowrap shrink-0">อายุ</label>
+              <input id="age" name="age" type="number" min="0" max="120" class="line-input flex-1 text-center" />
+            </div>
+            <div class="md:col-span-4 flex items-end gap-2">
+              <label for="status" class="whitespace-nowrap shrink-0">สถานภาพ</label>
+              <input id="status" name="status" type="text" list="statusOptions" class="line-input flex-1" />
+              <datalist id="statusOptions">
+                <option value="โสด"></option>
+                <option value="สมรส"></option>
+                <option value="หย่าร้าง"></option>
+                <option value="หม้าย"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-3 flex items-end gap-2">
+              <label for="childrenCount" class="whitespace-nowrap shrink-0">จำนวนบุตร</label>
+              <input id="childrenCount" name="childrenCount" type="text" class="line-input flex-1 text-center" />
+            </div>
+            <div class="md:col-span-3 flex items-end gap-2">
+              <label for="childrenAges" class="whitespace-nowrap shrink-0">อายุบุตร</label>
+              <input id="childrenAges" name="childrenAges" type="text" class="line-input flex-1 text-center" />
+            </div>
+            <div class="md:col-span-6 flex items-end gap-2">
+              <label for="dependentsCount" class="whitespace-nowrap shrink-0">จำนวนคน ภายใต้การดูแล</label>
+              <input id="dependentsCount" name="dependentsCount" type="text" class="line-input flex-1 text-center" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-6 flex items-end gap-2">
+              <label for="occupation" class="whitespace-nowrap shrink-0">อาชีพ</label>
+              <input id="occupation" name="occupation" type="text" class="line-input flex-1" />
+            </div>
+            <div class="md:col-span-6 flex items-end gap-2">
+              <label for="position" class="whitespace-nowrap shrink-0">ตำแหน่ง</label>
+              <input id="position" name="position" type="text" class="line-input flex-1" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-4 flex items-end gap-2">
+              <label for="monthlyIncome" class="whitespace-nowrap shrink-0">รายได้ต่อเดือน</label>
+              <input id="monthlyIncome" name="monthlyIncome" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+            </div>
+            <div class="lg:col-span-4 flex items-end gap-2">
+              <label for="familyIncome" class="whitespace-nowrap shrink-0">รายได้ของครอบครัว</label>
+              <input id="familyIncome" name="familyIncome" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+            </div>
+            <div class="lg:col-span-4 flex items-end gap-2">
+              <div class="flex items-end gap-1 flex-1">
+                <label for="husbandPct" class="whitespace-nowrap shrink-0">สามี</label>
+                <input id="husbandPct" name="husbandPct" type="number" min="0" max="100" class="line-input w-full text-center" />
+                <span class="shrink-0">%</span>
+              </div>
+              <div class="flex items-end gap-1 flex-1">
+                <label for="wifePct" class="whitespace-nowrap shrink-0">ภรรยา</label>
+                <input id="wifePct" name="wifePct" type="number" min="0" max="100" class="line-input w-full text-center" />
+                <span class="shrink-0">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-5 flex items-end gap-2">
+              <label for="monthlyExpense" class="whitespace-nowrap shrink-0">ค่าใช้จ่ายต่อเดือน</label>
+              <input id="monthlyExpense" name="monthlyExpense" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+            </div>
+            <div class="md:col-span-7 flex items-end gap-2">
+              <label for="debtBurden" class="whitespace-nowrap shrink-0">ภาระหนี้สิน</label>
+              <input id="debtBurden" name="debtBurden" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-5 flex items-end gap-2">
+              <label for="retireAge" class="whitespace-nowrap shrink-0">อายุที่วางแผนเกษียณ</label>
+              <input id="retireAge" name="retireAge" type="number" min="20" max="100" class="line-input flex-1 text-center" />
+            </div>
+            <div class="md:col-span-7 flex items-end gap-2">
+              <label for="postRetireYears" class="whitespace-nowrap shrink-0">จำนวนปีที่ต้องการมีรายได้หลังเกษียณ</label>
+              <input id="postRetireYears" name="postRetireYears" type="number" min="1" max="60" class="line-input flex-1 text-center" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FOUR PILLARS -->
+        <section aria-label="เสาหลักทางการเงิน 4 ด้าน" class="pt-1">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- Pillar 1 -->
+            <div class="pillar-card rounded-2xl p-2.5 border border-transparent flex flex-col items-center text-center cursor-pointer select-none" data-pillar="life" role="button" tabindex="0" aria-pressed="false">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-1.5">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#38BDF8" />
+                      <stop offset="55%" stop-color="#0055B8" />
+                      <stop offset="100%" stop-color="#0B1F4C" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 12L98 25V58C98 83 81 101 60 110C39 101 22 83 22 58V25L60 12Z" fill="url(#shieldGrad)" stroke="#93C5FD" stroke-width="3" />
+                  <path d="M60 20L90 30V57C90 77 76 92 60 100C44 92 30 77 30 57V30L60 20Z" fill="#091B42" stroke="#BAE6FD" stroke-width="1.5" />
+                  <circle cx="48" cy="46" r="6.5" fill="#E0F2FE" />
+                  <path d="M39 76V57C39 54.5 41.5 53 44 53H52C54.5 53 57 54.5 57 57V76H51V62H45V76H39Z" fill="#E0F2FE" />
+                  <circle cx="71" cy="47" r="6" fill="#7DD3FC" />
+                  <path d="M62 76L65 55C65.5 53.5 67 53 68.5 53H73.5C75 53 76.5 53.5 77 55L80 76H62Z" fill="#7DD3FC" />
+                </svg>
+              </div>
+              <div class="w-full bg-gradient-to-r from-[#0B1F4C] via-[#0055B8] to-[#2699FB] text-white font-bold text-xs sm:text-sm py-1.5 px-2.5 rounded-lg">
+                คุ้มครองชีวิต
+              </div>
+              <p class="text-[10px] sm:text-[11px] leading-snug text-[#0B1F4C] font-medium mt-1.5 min-h-[42px]">
+                เน้นให้ความคุ้มครองชีวิต<br />คุ้มครองรายได้ของ<br />ครอบครัวและภาระหนี้สิน
+              </p>
+              <div class="mt-2 pillar-circle">
+                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ คุ้มครองชีวิต" class="pillar-circle-input" data-pillar-input="life" />
+              </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="pillar-card rounded-2xl p-2.5 border border-transparent flex flex-col items-center text-center cursor-pointer select-none" data-pillar="medical" role="button" tabindex="0" aria-pressed="false">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-1.5">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="clipGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2563EB" />
+                      <stop offset="100%" stop-color="#0B1F4C" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="24" y="18" width="54" height="76" rx="8" fill="url(#clipGrad)" stroke="#93C5FD" stroke-width="2.5" />
+                  <rect x="30" y="26" width="42" height="60" rx="4" fill="#F8FAFC" />
+                  <rect x="40" y="12" width="22" height="10" rx="4" fill="#38BDF8" stroke="#0B1F4C" stroke-width="2" />
+                  <rect x="36" y="34" width="9" height="9" rx="2" fill="#DBEAFE" stroke="#0055B8" stroke-width="1.8" />
+                  <path d="M38 39L40.5 41.5L44 37" stroke="#0055B8" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <line x1="50" y1="38.5" x2="66" y2="38.5" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" />
+                  <rect x="36" y="49" width="9" height="9" rx="2" fill="#DBEAFE" stroke="#0055B8" stroke-width="1.8" />
+                  <path d="M38 54L40.5 56.5L44 52" stroke="#0055B8" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <line x1="50" y1="53.5" x2="66" y2="53.5" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" />
+                  <rect x="36" y="64" width="9" height="9" rx="2" fill="#DBEAFE" stroke="#0055B8" stroke-width="1.8" />
+                  <line x1="50" y1="68.5" x2="62" y2="68.5" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M78 52L100 60V78C100 92 90 102 78 107C66 102 56 92 56 78V60L78 52Z" fill="#0078D4" stroke="#FFFFFF" stroke-width="2.5" />
+                  <path d="M75 68H81V76H89V82H81V90H75V82H67V76H75V68Z" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div class="w-full bg-gradient-to-r from-[#0B1F4C] via-[#0055B8] to-[#2699FB] text-white font-bold text-xs sm:text-sm py-1.5 px-2.5 rounded-lg">
+                ค่ารักษาพยาบาล
+              </div>
+              <p class="text-[10px] sm:text-[11px] leading-snug text-[#0B1F4C] font-medium mt-1.5 min-h-[42px]">
+                เน้นให้ความคุ้มครอง<br />ค่ารักษาพยาบาลและ<br />ค่าชดเชยรายวัน
+              </p>
+              <div class="mt-2 pillar-circle">
+                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ ค่ารักษาพยาบาล" class="pillar-circle-input" data-pillar-input="medical" />
+              </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="pillar-card rounded-2xl p-2.5 border border-transparent flex flex-col items-center text-center cursor-pointer select-none" data-pillar="critical" role="button" tabindex="0" aria-pressed="false">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-1.5">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <polygon points="60,10 98,32 98,76 60,98 22,76 22,32" fill="#0B1F4C" stroke="#38BDF8" stroke-width="3" />
+                  <path d="M60 76C60 76 34 59 34 41C34 32 41 26 49 26C54 26 58 29 60 33C62 29 66 26 71 26C79 26 86 32 86 41C86 59 60 76 60 76Z" fill="#0078D4" stroke="#BAE6FD" stroke-width="2" />
+                  <polyline points="37,48 48,48 53,36 60,60 66,42 71,48 83,48" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="24" y="76" width="72" height="6" rx="3" fill="#93C5FD" />
+                  <rect x="16" y="69" width="8" height="20" rx="3" fill="#38BDF8" stroke="#0B1F4C" stroke-width="1.5" />
+                  <rect x="25" y="72" width="6" height="14" rx="2" fill="#0055B8" />
+                  <rect x="89" y="72" width="6" height="14" rx="2" fill="#0055B8" />
+                  <rect x="96" y="69" width="8" height="20" rx="3" fill="#38BDF8" stroke="#0B1F4C" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="w-full bg-gradient-to-r from-[#0B1F4C] via-[#0055B8] to-[#2699FB] text-white font-bold text-xs sm:text-sm py-1.5 px-2.5 rounded-lg">
+                โรคร้ายแรง
+              </div>
+              <p class="text-[10px] sm:text-[11px] leading-snug text-[#0B1F4C] font-medium mt-1.5 min-h-[42px]">
+                เน้นให้ความคุ้มครอง<br />แบบเงินก้อนกรณีตรวจพบ<br />โรคร้ายแรง
+              </p>
+              <div class="mt-2 pillar-circle">
+                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ โรคร้ายแรง" class="pillar-circle-input" data-pillar-input="critical" />
+              </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="pillar-card rounded-2xl p-2.5 border border-transparent flex flex-col items-center text-center cursor-pointer select-none" data-pillar="retirement" role="button" tabindex="0" aria-pressed="false">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-1.5">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <polygon points="60,12 98,34 98,78 60,100 22,78 22,34" fill="#0B1F4C" stroke="#38BDF8" stroke-width="3" />
+                  <circle cx="66" cy="28" r="11" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="66" y="32" text-anchor="middle" fill="#0B1F4C" font-size="12" font-weight="800">$</text>
+                  <ellipse cx="58" cy="66" rx="25" ry="18" fill="#0078D4" stroke="#BAE6FD" stroke-width="2" />
+                  <circle cx="32" cy="64" r="5" fill="#38BDF8" />
+                  <circle cx="46" cy="58" r="2.2" fill="#FFFFFF" />
+                  <path d="M52 48L56 41L62 48" fill="#38BDF8" />
+                  <rect x="42" y="82" width="6" height="8" rx="2" fill="#0055B8" />
+                  <rect x="66" y="82" width="6" height="8" rx="2" fill="#0055B8" />
+                  <path d="M83 62C89 58 91 66 86 68" stroke="#93C5FD" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="w-full bg-gradient-to-r from-[#0B1F4C] via-[#0055B8] to-[#2699FB] text-white font-bold text-xs sm:text-sm py-1.5 px-2.5 rounded-lg">
+                เกษียณอายุ
+              </div>
+              <p class="text-[10px] sm:text-[11px] leading-snug text-[#0B1F4C] font-medium mt-1.5 min-h-[42px]">
+                เน้นในเรื่องการเก็บออม<br />เพื่อการเกษียณอายุ
+              </p>
+              <div class="mt-2 pillar-circle">
+                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ เกษียณอายุ" class="pillar-circle-input" data-pillar-input="retirement" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. IMPORTANCE QUESTIONS 1–4 -->
+        <section aria-label="คำถามระดับความสำคัญข้อ 1 ถึง 4" class="space-y-2 py-1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0F2D68] text-white font-bold text-xs flex items-center justify-center shrink-0">1.</span>
+              <p class="text-[13px] sm:text-[14px] font-medium text-[#071940]">การวางแผนเพื่อการป้องกันการสูญเสียรายได้มีความสำคัญต่อคุณและครอบครัวหรือไม่?</p>
+            </div>
+            <div class="flex items-center gap-2 pl-8 sm:pl-0 shrink-0" data-question="q1">
+              <button type="button" data-value="สำคัญ" class="imp-btn-important px-5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">สำคัญ</button>
+              <button type="button" data-value="ไม่สำคัญ" class="imp-btn-unimportant px-4 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">ไม่สำคัญ</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0F2D68] text-white font-bold text-xs flex items-center justify-center shrink-0">2.</span>
+              <p class="text-[13px] sm:text-[14px] font-medium text-[#071940]">การวางแผนเพื่อเตรียมสวัสดิการค่ารักษาพยาบาลมีความสำคัญต่อคุณหรือไม่?</p>
+            </div>
+            <div class="flex items-center gap-2 pl-8 sm:pl-0 shrink-0" data-question="q2">
+              <button type="button" data-value="สำคัญ" class="imp-btn-important px-5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">สำคัญ</button>
+              <button type="button" data-value="ไม่สำคัญ" class="imp-btn-unimportant px-4 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">ไม่สำคัญ</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0F2D68] text-white font-bold text-xs flex items-center justify-center shrink-0">3.</span>
+              <p class="text-[13px] sm:text-[14px] font-medium text-[#071940]">การวางแผนในการเตรียมเงินสำรองเพื่อใช้ในยามเจ็บป่วยด้วยโรคร้ายแรงต่างๆ มีความสำคัญต่อคุณหรือไม่?</p>
+            </div>
+            <div class="flex items-center gap-2 pl-8 sm:pl-0 shrink-0" data-question="q3">
+              <button type="button" data-value="สำคัญ" class="imp-btn-important px-5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">สำคัญ</button>
+              <button type="button" data-value="ไม่สำคัญ" class="imp-btn-unimportant px-4 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">ไม่สำคัญ</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0F2D68] text-white font-bold text-xs flex items-center justify-center shrink-0">4.</span>
+              <p class="text-[13px] sm:text-[14px] font-medium text-[#071940]">การวางแผนเพื่อเก็บเงินไว้ใช้ในยามเกษียณมีความสำคัญต่อคุณหรือไม่?</p>
+            </div>
+            <div class="flex items-center gap-2 pl-8 sm:pl-0 shrink-0" data-question="q4">
+              <button type="button" data-value="สำคัญ" class="imp-btn-important px-5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">สำคัญ</button>
+              <button type="button" data-value="ไม่สำคัญ" class="imp-btn-unimportant px-4 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer">ไม่สำคัญ</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. GOALS & GAP ANALYSIS SECTION -->
+        <section aria-label="วิเคราะห์เป้าหมายและช่องกรอกข้อมูล" class="pt-1">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+            <div class="lg:col-span-7 space-y-2">
+              <div class="flex items-center gap-2">
+                <div class="goal-row-badge bg-[#0F2D68] text-white">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z" /></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">สิ่งที่สำคัญที่สุด ณ วันนี้</span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#0F2D68] bg-white">
+                  <input id="mostImportantToday" name="mostImportantToday" type="text" class="goal-pill-input" />
+                </div>
+                <div class="hidden sm:flex items-center justify-center shrink-0 pl-0.5" aria-hidden="true">
+                  <svg class="w-4 h-5 text-[#0F2D68]" viewBox="0 0 24 28" fill="currentColor"><path d="M4 3L21 14L4 25V3Z" /></svg>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="goal-row-badge bg-[#B91C36] text-white">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">Want <span class="font-semibold text-[#B91C36]">(ต้องการ)</span></span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#C81E3A] bg-white">
+                  <input id="wantAmount" name="wantAmount" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                </div>
+                <div class="hidden sm:block w-5 shrink-0"></div>
+              </div>
+
+              <div class="pl-0 sm:pl-[174px] pr-0 sm:pr-6 flex flex-wrap items-center justify-between gap-1 py-0.5">
+                <p class="text-[11px] font-semibold text-[#071940]">เงินสำรองที่ต้องการ (รายได้ต่อเดือน x จำนวนปีที่ต้องการ x 12)</p>
+                <button type="button" id="btnCalcReserveToWant" class="no-print text-[10px] font-bold text-axaBlue hover:text-navyDeep bg-blue-100 px-2 py-0.5 rounded-full cursor-pointer">
+                  ใส่สูตรลง Want
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="goal-row-badge bg-[#0078D4] text-white">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v9m4-9v9m6-9v9m4-9v9M2 19h20M12 3L2 8h20L12 3z" /></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">Have <span class="font-normal text-[11px]">เงินทุนประกันที่มีอยู่แล้ว</span></span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#5CA4D6] bg-white">
+                  <input id="haveInsurance" name="haveInsurance" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                </div>
+                <div class="hidden sm:block w-5 shrink-0"></div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="goal-row-badge bg-[#0078D4] text-white">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" /></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">เงินฝาก / ทรัพย์สินอื่นๆ</span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#5CA4D6] bg-white">
+                  <input id="haveAssets" name="haveAssets" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                </div>
+                <div class="hidden sm:block w-5 shrink-0"></div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="w-[38px] shrink-0"></div>
+                <span class="text-sm font-extrabold text-[#071940] w-36 sm:w-40 shrink-0 text-right pr-2">รวม</span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#0F2D68] bg-white">
+                  <input id="haveTotal" name="haveTotal" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field font-bold" />
+                </div>
+                <div class="hidden sm:block w-5 shrink-0"></div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="goal-row-badge bg-[#0F2D68] text-white">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">Need <span class="font-semibold text-[#B91C36]">(จำเป็นต้องทำ)</span></span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#C81E3A] bg-white">
+                  <input id="needAmount" name="needAmount" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                </div>
+                <div class="hidden sm:block w-5 shrink-0"></div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="goal-row-badge bg-[#A16207] text-white">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">เงินออมสบายๆ (ต่อเดือน/ต่อปี)</span>
+                <div class="flex-1 rounded-xl border-[2px] border-[#C81E3A] bg-white">
+                  <input id="comfortableSaving" name="comfortableSaving" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                </div>
+                <div class="hidden sm:block w-5 shrink-0"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="flex-1 min-h-[168px] rounded-2xl border-[2px] border-[#0F2D68] bg-white/85 overflow-hidden flex flex-col">
+                <div class="poster-box-tab">เพราะอะไร?</div>
+                <textarea id="whyReason" name="whyReason" class="flex-1 w-full p-3 text-sm text-[#071940] bg-transparent resize-none focus:outline-none leading-relaxed"></textarea>
+              </div>
+
+              <div class="flex-1 min-h-[155px] rounded-2xl border-[2px] border-[#0F2D68] bg-white/85 overflow-hidden flex flex-col">
+                <div class="poster-box-tab">ข้อคิดเพิ่มเติม</div>
+                <textarea id="additionalNotes" name="additionalNotes" class="flex-1 w-full p-3 text-sm text-[#071940] bg-transparent resize-none focus:outline-none leading-relaxed"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. FOOTER -->
+        <footer class="pt-2 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div class="flex-1 bg-gradient-to-r from-[#08193D] via-[#0F2D68] to-[#1A4B96] text-white rounded-xl px-4 py-2.5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-white/15 border border-sky-300/40 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold tracking-wide">
+              ข้อมูลของลูกค้าไม่มีการเปิดเผยต่อบุคคลภายนอกตามพรบ. PDPA
+            </p>
+          </div>
+
+          <div class="self-center md:self-end flex flex-col items-center shrink-0 select-none">
+            <span class="text-[9px] font-extrabold tracking-[0.28em] text-[#071940] uppercase leading-none mb-0.5">TEAM</span>
+            <div class="victory9-badge px-5 py-1 flex items-center justify-center">
+              <span class="text-xl sm:text-2xl font-black italic tracking-wider text-white">
+                VICTORY<span class="text-sky-300">9</span>
+              </span>
+            </div>
+            <p class="text-[9px] font-extrabold tracking-[0.12em] text-[#071940] mt-1 uppercase">
+              WE PLAN · WE PROTECT · WE WIN
+            </p>
+          </div>
+        </footer>
+      </div>
+    </form>
+
+    <!-- Bottom Quick Save Bar -->
+    <div class="no-print mt-4 bg-white/90 backdrop-blur border border-blue-200/80 rounded-2xl shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm text-navyDeep font-medium">บันทึกใบสำรวจเป้าหมายของลูกค้าเก็บไว้ใช้งานหรือส่งต่อได้ทันที:</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btnBottomSaveFirestore" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer">
+          <span>บันทึกขึ้น Firestore</span>
+        </button>
+        <button type="button" id="btnBottomSavePng" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+          <span>เซฟเป็นรูปภาพ (PNG)</span>
+        </button>
+        <button type="button" id="btnBottomSavePdf" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">
+          <span>เซฟเป็นไฟล์ PDF</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Summary Modal -->
+  <div id="summaryModal" class="no-print fixed inset-0 z-50 hidden bg-navyDeep/60 backdrop-blur-xs items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-blue-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-navyDeep to-axaBlue text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold">สรุปแบบสำรวจเป้าหมายทางการเงิน</h2>
+        <button type="button" id="btnCloseModal" class="text-white/80 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1">
+        <pre id="summaryTextArea" class="whitespace-pre-wrap font-sarabun text-sm text-navyDeep bg-blue-50/60 border border-blue-200 rounded-2xl p-4 leading-relaxed"></pre>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" id="btnModalCopy" class="px-4 py-2 rounded-xl text-sm font-bold bg-axaBright hover:bg-axaBlue text-white cursor-pointer">คัดลอกข้อความสรุป</button>
+        <button type="button" id="btnModalCloseBottom" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 hover:bg-slate-300 text-navyDeep cursor-pointer">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firestore History Modal -->
+  <div id="historyModal" class="no-print fixed inset-0 z-50 hidden bg-navyDeep/60 backdrop-blur-xs items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-teal-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-teal-800 to-navyDeep text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold">ประวัติแบบสำรวจ (Firestore: financial_surveys)</h2>
+          <p id="historyActiveDocLabel" class="text-xs text-teal-100 mt-0.5">เอกสารใหม่ (ยังไม่ได้ผูก Document ID)</p>
+        </div>
+        <button type="button" id="btnCloseHistoryModal" class="text-white/80 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="historyListContainer" class="p-5 overflow-y-auto flex-1 space-y-2.5 bg-slate-50">
+        <p class="text-sm text-slate-500 text-center py-6">กำลังโหลดข้อมูล...</p>
+      </div>
+      <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="btnNewDocMode" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">เริ่มฟอร์มใหม่</button>
+        <button type="button" id="btnCloseHistoryBottom" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 hover:bg-slate-300 text-navyDeep cursor-pointer">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloud Firestore (Modular v11) -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      getDocs,
+      deleteDoc,
+      query,
+      orderBy,
+      limit,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const COLLECTION_NAME = 'financial_surveys';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyBfz9eZVukWm8JaarG7FrM9Riq8sds-teU',
+      authDomain: 'len-html.firebaseapp.com',
+      databaseURL: 'https://len-html-default-rtdb.firebaseio.com',
+      projectId: 'len-html',
+      storageBucket: 'len-html.firebasestorage.app',
+      messagingSenderId: '128154153096',
+      appId: '1:128154153096:web:39554e3a5b401f05682f3d',
+      measurementId: 'G-DY3Q28G20F',
+    };
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const surveysCol = collection(db, COLLECTION_NAME);
+
+    const statusBadge = document.getElementById('firestoreStatusBadge');
+    const historyModal = document.getElementById('historyModal');
+    const historyListContainer = document.getElementById('historyListContainer');
+    const historyActiveDocLabel = document.getElementById('historyActiveDocLabel');
+
+    let activeDocId = null;
+
+    function setFirestoreStatus(text, tone = 'ready') {
+      if (!statusBadge) return;
+      statusBadge.textContent = text;
+      statusBadge.className = 'text-[11px] px-2 py-0.5 rounded-full border ';
+      if (tone === 'ok') {
+        statusBadge.className += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      } else if (tone === 'err') {
+        statusBadge.className += 'bg-rose-50 text-rose-700 border-rose-200';
+      } else if (tone === 'busy') {
+        statusBadge.className += 'bg-amber-50 text-amber-700 border-amber-200';
+      } else {
+        statusBadge.className += 'bg-blue-50 text-axaBlue border-blue-200';
+      }
+    }
+
+    function updateActiveDocLabel() {
+      if (!historyActiveDocLabel) return;
+      historyActiveDocLabel.textContent = activeDocId
+        ? `กำลังแก้ไขเอกสาร: ${COLLECTION_NAME}/${activeDocId}`
+        : `โหมดสร้างเอกสารใหม่ (${COLLECTION_NAME})`;
+    }
+
+    function getSurveyApi() {
+      return window.FinancialSurveyApp || null;
+    }
+
+    async function saveSurveyToFirestore() {
+      const api = getSurveyApi();
+      if (!api) return;
+
+      const btnSaveTop = document.getElementById('btnSaveFirestore');
+      const btnSaveBottom = document.getElementById('btnBottomSaveFirestore');
+      [btnSaveTop, btnSaveBottom].forEach((b) => {
+        if (b) {
+          b.disabled = true;
+          b.classList.add('opacity-60');
+        }
+      });
+
+      setFirestoreStatus('Firestore: กำลังบันทึก...', 'busy');
+      api.showToast('กำลังบันทึกข้อมูลขึ้น Firestore...');
+
+      try {
+        const snapshot = api.serializeSurveyData();
+        const nowIso = new Date().toISOString();
+        const payload = {
+          fullName: snapshot.fields?.fullName || '',
+          wantAmount: snapshot.fields?.wantAmount || '',
+          needAmount: snapshot.fields?.needAmount || '',
+          createdAt: snapshot.createdAt || nowIso,
+          updatedAt: nowIso,
+          data: snapshot,
+        };
+
+        if (activeDocId) {
+          payload.docId = activeDocId;
+          await setDoc(doc(db, COLLECTION_NAME, activeDocId), payload, { merge: true });
+        } else {
+          const createdRef = await addDoc(surveysCol, payload);
+          activeDocId = createdRef.id;
+          await setDoc(createdRef, { docId: createdRef.id }, { merge: true });
+        }
+
+        updateActiveDocLabel();
+        setFirestoreStatus('Firestore: บันทึกแล้ว', 'ok');
+        api.showToast('บันทึกขึ้น Firestore เรียบร้อยแล้ว');
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        setFirestoreStatus('Firestore: บันทึกไม่สำเร็จ', 'err');
+        api.showToast('บันทึกขึ้น Firestore ไม่สำเร็จ กรุณาตรวจสอบ Firestore Rules');
+      } finally {
+        [btnSaveTop, btnSaveBottom].forEach((b) => {
+          if (b) {
+            b.disabled = false;
+            b.classList.remove('opacity-60');
+          }
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadHistoryFromFirestore() {
+      const api = getSurveyApi();
+      updateActiveDocLabel();
+      historyListContainer.innerHTML = '<p class="text-sm text-slate-500 text-center py-6">กำลังดึงข้อมูลจาก Firestore...</p>';
+
+      try {
+        const q = query(surveysCol, orderBy('updatedAt', 'desc'), limit(30));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          historyListContainer.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">ยังไม่มีข้อมูลในคอลเลกชัน ${COLLECTION_NAME}</p>`;
+          setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
+          return;
+        }
+
+        const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+
+        historyListContainer.innerHTML = items
+          .map((item) => {
+            const dataObj = item.data || {};
+            const fields = dataObj.fields || {};
+            const name = item.fullName || fields.fullName || 'ไม่ระบุชื่อ-สกุล';
+            const want = item.wantAmount || fields.wantAmount || '-';
+            const need = item.needAmount || fields.needAmount || '-';
+            const updated = item.updatedAt ? new Date(item.updatedAt).toLocaleString('th-TH') : '-';
+            const isCurrent = item.id === activeDocId;
+
+            return `
+              <div class="bg-white border ${isCurrent ? 'border-teal-500 ring-2 ring-teal-200' : 'border-slate-200'} rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-navyDeep truncate">${escapeHtml(name)}</span>
+                    ${isCurrent ? '<span class="text-[11px] font-semibold text-teal-700">(กำลังเปิดอยู่)</span>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">อัปเดต: ${escapeHtml(updated)} | ID: ${escapeHtml(item.id)}</p>
+                  <p class="text-xs text-navyDeep mt-0.5">Want: ${escapeHtml(want)} · Need: ${escapeHtml(need)}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-load-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-axaBright hover:bg-axaBlue text-white cursor-pointer">โหลด</button>
+                  <button type="button" data-delete-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-crimsonAccent border border-rose-200 cursor-pointer">ลบ</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        historyListContainer.querySelectorAll('[data-load-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-load-id');
+            const chosen = items.find((x) => x.id === id);
+            if (!chosen || !chosen.data || !api) return;
+            api.applySurveyData(chosen.data);
+            activeDocId = id;
+            updateActiveDocLabel();
+            historyModal.classList.add('hidden');
+            historyModal.classList.remove('flex');
+            api.showToast(`โหลดข้อมูลของ "${chosen.data.fields?.fullName || id}" แล้ว`);
+          });
+        });
+
+        historyListContainer.querySelectorAll('[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-delete-id');
+            if (!confirm(`ต้องการลบเอกสาร ${id} ออกจาก Firestore ใช่หรือไม่?`)) return;
+            try {
+              await deleteDoc(doc(db, COLLECTION_NAME, id));
+              if (activeDocId === id) activeDocId = null;
+              if (api) api.showToast('ลบเอกสารออกจาก Firestore เรียบร้อยแล้ว');
+              await loadHistoryFromFirestore();
+            } catch (err) {
+              console.error('Delete error:', err);
+              if (api) api.showToast('ลบเอกสารไม่สำเร็จ');
+            }
+          });
+        });
+
+        setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
+      } catch (err) {
+        console.error('Load history error:', err);
+        historyListContainer.innerHTML = '<p class="text-sm text-rose-600 text-center py-6">ไม่สามารถโหลดประวัติได้ กรุณาตรวจสอบ Firestore Rules หรือ Index</p>';
+        setFirestoreStatus('Firestore: เชื่อมต่อไม่ได้', 'err');
+      }
+    }
+
+    document.getElementById('btnSaveFirestore')?.addEventListener('click', saveSurveyToFirestore);
+    document.getElementById('btnBottomSaveFirestore')?.addEventListener('click', saveSurveyToFirestore);
+
+    document.getElementById('btnOpenHistory')?.addEventListener('click', async () => {
+      historyModal.classList.remove('hidden');
+      historyModal.classList.add('flex');
+      await loadHistoryFromFirestore();
+    });
+
+    document.getElementById('btnCloseHistoryModal')?.addEventListener('click', () => {
+      historyModal.classList.add('hidden');
+      historyModal.classList.remove('flex');
+    });
+
+    document.getElementById('btnCloseHistoryBottom')?.addEventListener('click', () => {
+      historyModal.classList.add('hidden');
+      historyModal.classList.remove('flex');
+    });
+
+    document.getElementById('btnNewDocMode')?.addEventListener('click', () => {
+      activeDocId = null;
+      updateActiveDocLabel();
+      const api = getSurveyApi();
+      if (api) api.showToast('เปลี่ยนเป็นโหมดสร้างเอกสารใหม่');
+    });
+
+    getDocs(query(surveysCol, limit(1)))
+      .then(() => setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok'))
+      .catch(() => setFirestoreStatus('Firestore: ตรวจ Rules', 'err'));
+  </script>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'krungthai_axa_victory9_financial_survey_v2';
+      const PILLAR_LABELS = {
+        life: 'คุ้มครองชีวิต',
+        medical: 'ค่ารักษาพยาบาล',
+        critical: 'โรคร้ายแรง',
+        retirement: 'เกษียณอายุ',
+      };
+      const QUESTION_LABELS = {
+        q1: '1. การวางแผนเพื่อการป้องกันการสูญเสียรายได้',
+        q2: '2. การวางแผนเพื่อเตรียมสวัสดิการค่ารักษาพยาบาล',
+        q3: '3. การวางแผนเตรียมเงินสำรองโรคร้ายแรง',
+        q4: '4. การวางแผนเก็บเงินไว้ใช้ในยามเกษียณ',
+      };
+
+      const state = {
+        pillars: new Set(),
+        pillarNumbers: { life: '', medical: '', critical: '', retirement: '' },
+        importance: { q1: null, q2: null, q3: null, q4: null },
+        manualTotalOverride: false,
+        manualNeedOverride: false,
+        createdAt: new Date().toISOString(),
+      };
+
+      const form = document.getElementById('financialSurveyForm');
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      const summaryModal = document.getElementById('summaryModal');
+      const summaryTextArea = document.getElementById('summaryTextArea');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        toastBanner.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+          toastBanner.classList.remove('flex');
+        }, 2800);
+      }
+
+      function parseNum(val) {
+        const cleaned = String(val || '').replace(/[^0-9.-]/g, '');
+        const num = parseFloat(cleaned);
+        return Number.isFinite(num) ? num : 0;
+      }
+
+      function formatNum(num) {
+        if (!Number.isFinite(num)) return '';
+        return Math.round(num).toLocaleString('en-US');
+      }
+
+      document.querySelectorAll('.currency-field').forEach((field) => {
+        field.addEventListener('blur', () => {
+          const parsed = parseNum(field.value);
+          if (field.value.trim() !== '' && parsed > 0) field.value = formatNum(parsed);
+          saveToLocalStorage();
+        });
+      });
+
+      document.querySelectorAll('.pillar-card').forEach((card) => {
+        const pillarKey = card.getAttribute('data-pillar');
+        const numInput = card.querySelector('.pillar-circle-input');
+
+        function togglePillar() {
+          if (state.pillars.has(pillarKey)) state.pillars.delete(pillarKey);
+          else state.pillars.add(pillarKey);
+          renderPillars();
+          saveToLocalStorage();
+        }
+
+        card.addEventListener('click', (e) => {
+          if (numInput && (e.target === numInput || numInput.contains(e.target))) return;
+          togglePillar();
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.target === numInput) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            togglePillar();
+          }
+        });
+
+        if (numInput) {
+          numInput.addEventListener('click', (e) => e.stopPropagation());
+          numInput.addEventListener('input', () => {
+            const digitsOnly = numInput.value.replace(/[^0-9]/g, '').slice(0, 2);
+            numInput.value = digitsOnly;
+            state.pillarNumbers[pillarKey] = digitsOnly;
+            if (digitsOnly !== '') state.pillars.add(pillarKey);
+            renderPillars();
+            saveToLocalStorage();
+          });
+        }
+      });
+
+      function renderPillars() {
+        document.querySelectorAll('.pillar-card').forEach((card) => {
+          const pillarKey = card.getAttribute('data-pillar');
+          const numVal = state.pillarNumbers[pillarKey] || '';
+          const selected = state.pillars.has(pillarKey) || numVal !== '';
+          card.classList.toggle('is-selected', selected);
+          card.setAttribute('aria-pressed', String(selected));
+          const numInput = card.querySelector('.pillar-circle-input');
+          if (numInput && document.activeElement !== numInput) numInput.value = numVal;
+        });
+      }
+
+      document.querySelectorAll('[data-question]').forEach((group) => {
+        const qKey = group.getAttribute('data-question');
+        group.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const clickedVal = btn.getAttribute('data-value');
+            state.importance[qKey] = state.importance[qKey] === clickedVal ? null : clickedVal;
+            renderImportance(qKey);
+            saveToLocalStorage();
+          });
+        });
+      });
+
+      function renderImportance(qKey) {
+        const group = document.querySelector(`[data-question="${qKey}"]`);
+        if (!group) return;
+        const currentVal = state.importance[qKey];
+        group.querySelectorAll('button').forEach((btn) => {
+          btn.classList.toggle('active', currentVal === btn.getAttribute('data-value'));
+        });
+      }
+
+      const haveInsuranceEl = document.getElementById('haveInsurance');
+      const haveAssetsEl = document.getElementById('haveAssets');
+      const haveTotalEl = document.getElementById('haveTotal');
+      const wantAmountEl = document.getElementById('wantAmount');
+      const needAmountEl = document.getElementById('needAmount');
+
+      function recalculateTotals(force = false) {
+        const sumHave = parseNum(haveInsuranceEl.value) + parseNum(haveAssetsEl.value);
+        if ((force || !state.manualTotalOverride) && document.activeElement !== haveTotalEl) {
+          haveTotalEl.value = sumHave > 0 ? formatNum(sumHave) : '';
+        }
+        const currentTotal = state.manualTotalOverride ? parseNum(haveTotalEl.value) : sumHave;
+        const want = parseNum(wantAmountEl.value);
+        if ((force || !state.manualNeedOverride) && document.activeElement !== needAmountEl) {
+          if (want > 0) needAmountEl.value = formatNum(Math.max(0, want - currentTotal));
+          else needAmountEl.value = '';
+        }
+      }
+
+      [haveInsuranceEl, haveAssetsEl, wantAmountEl].forEach((el) => {
+        el.addEventListener('input', () => {
+          recalculateTotals(false);
+          saveToLocalStorage();
+        });
+      });
+
+      haveTotalEl.addEventListener('input', () => {
+        state.manualTotalOverride = haveTotalEl.value.trim() !== '';
+        recalculateTotals(false);
+        saveToLocalStorage();
+      });
+
+      needAmountEl.addEventListener('input', () => {
+        state.manualNeedOverride = needAmountEl.value.trim() !== '';
+        saveToLocalStorage();
+      });
+
+      document.getElementById('btnCalcReserveToWant').addEventListener('click', () => {
+        const monthlyIncome = parseNum(document.getElementById('monthlyIncome').value);
+        const postRetireYears = parseNum(document.getElementById('postRetireYears').value);
+        if (monthlyIncome <= 0 || postRetireYears <= 0) {
+          showToast('กรุณากรอก "รายได้ต่อเดือน" และ "จำนวนปีที่ต้องการมีรายได้หลังเกษียณ" ก่อนครับ');
+          return;
+        }
+        const reserveNeeded = monthlyIncome * postRetireYears * 12;
+        wantAmountEl.value = formatNum(reserveNeeded);
+        state.manualNeedOverride = false;
+        recalculateTotals(true);
+        saveToLocalStorage();
+        showToast(`คำนวณเงินสำรองที่ต้องการ: ${formatNum(reserveNeeded)} บาท`);
+      });
+
+      document.getElementById('btnAutoCalc').addEventListener('click', () => {
+        const monthlyIncome = parseNum(document.getElementById('monthlyIncome').value);
+        const familyIncomeEl = document.getElementById('familyIncome');
+        if (monthlyIncome > 0 && parseNum(familyIncomeEl.value) === 0) {
+          familyIncomeEl.value = formatNum(monthlyIncome);
+        }
+        const postRetireYears = parseNum(document.getElementById('postRetireYears').value);
+        if (parseNum(wantAmountEl.value) === 0 && monthlyIncome > 0 && postRetireYears > 0) {
+          wantAmountEl.value = formatNum(monthlyIncome * postRetireYears * 12);
+        }
+        state.manualTotalOverride = false;
+        state.manualNeedOverride = false;
+        recalculateTotals(true);
+        saveToLocalStorage();
+        showToast('คำนวณยอดรวมและส่วนต่างเป้าหมายเรียบร้อยแล้ว');
+      });
+
+      function buildSummaryText() {
+        const val = (id) => document.getElementById(id)?.value?.trim() || '-';
+        const pillars = Object.keys(PILLAR_LABELS)
+          .filter((k) => state.pillars.has(k) || state.pillarNumbers[k])
+          .map((k) => (state.pillarNumbers[k] ? `${PILLAR_LABELS[k]} (#${state.pillarNumbers[k]})` : PILLAR_LABELS[k]))
+          .join(', ') || 'ยังไม่ได้เลือก';
+
+        const qLines = Object.keys(QUESTION_LABELS).map((qKey) => `  ${QUESTION_LABELS[qKey]} -> [${state.importance[qKey] || 'ยังไม่ได้เลือก'}]`);
+
+        return [
+          '=== แบบสำรวจเป้าหมายทางการเงิน ===',
+          'KRUNGTHAI AXA LIFE | TEAM VICTORY9',
+          `ชื่อ-สกุล: ${val('fullName')} | อายุ: ${val('age')} | สถานภาพ: ${val('status')}`,
+          `เสาหลักที่สนใจ: ${pillars}`,
+          ...qLines,
+          `สิ่งที่สำคัญที่สุด ณ วันนี้: ${val('mostImportantToday')}`,
+          `Want: ${val('wantAmount')} | Have รวม: ${val('haveTotal')} | Need: ${val('needAmount')}`,
+          `เงินออมสบายๆ: ${val('comfortableSaving')}`,
+        ].join('\n');
+      }
+
+      function copySummaryToClipboard() {
+        const text = buildSummaryText();
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(ok ? 'คัดลอกสรุปข้อมูลเรียบร้อยแล้ว' : 'ไม่สามารถคัดลอกอัตโนมัติได้');
+      }
+
+      document.getElementById('btnCopySummary').addEventListener('click', copySummaryToClipboard);
+      document.getElementById('btnModalCopy').addEventListener('click', copySummaryToClipboard);
+      document.getElementById('btnPreviewSummary').addEventListener('click', () => {
+        summaryTextArea.textContent = buildSummaryText();
+        summaryModal.classList.remove('hidden');
+        summaryModal.classList.add('flex');
+      });
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        summaryModal.classList.add('hidden');
+        summaryModal.classList.remove('flex');
+      });
+      document.getElementById('btnModalCloseBottom').addEventListener('click', () => {
+        summaryModal.classList.add('hidden');
+        summaryModal.classList.remove('flex');
+      });
+      document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+
+      const exportButtons = [
+        document.getElementById('btnSavePng'),
+        document.getElementById('btnSavePdfFile'),
+        document.getElementById('btnBottomSavePng'),
+        document.getElementById('btnBottomSavePdf'),
+      ].filter(Boolean);
+
+      function setExportButtonsDisabled(disabled) {
+        exportButtons.forEach((btn) => {
+          btn.disabled = disabled;
+          btn.classList.toggle('opacity-60', disabled);
+        });
+      }
+
+      function buildExportBaseName() {
+        const rawName = (document.getElementById('fullName')?.value || '').trim();
+        const safeName = rawName.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_').slice(0, 40);
+        const now = new Date();
+        const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        return `แบบสำรวจเป้าหมายทางการเงิน_${safeName || stamp}`;
+      }
+
+      async function waitForExportLibraries(requirePdf = false) {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (_) {}
+        }
+        const start = Date.now();
+        while (Date.now() - start < 6000) {
+          const hasCanvas = typeof window.html2canvas === 'function';
+          const hasPdf = Boolean(window.jspdf && typeof window.jspdf.jsPDF === 'function');
+          if (hasCanvas && (!requirePdf || hasPdf)) return true;
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        return false;
+      }
+
+      function syncCloneVisualState(sourceRoot, cloneRoot) {
+        const srcCards = sourceRoot.querySelectorAll('.pillar-card');
+        const dstCards = cloneRoot.querySelectorAll('.pillar-card');
+        srcCards.forEach((src, i) => {
+          if (dstCards[i]) {
+            dstCards[i].classList.toggle('is-selected', src.classList.contains('is-selected'));
+          }
+        });
+
+        const srcGroups = sourceRoot.querySelectorAll('[data-question]');
+        const dstGroups = cloneRoot.querySelectorAll('[data-question]');
+        srcGroups.forEach((srcGroup, i) => {
+          const dstGroup = dstGroups[i];
+          if (!dstGroup) return;
+          const srcBtns = srcGroup.querySelectorAll('button');
+          const dstBtns = dstGroup.querySelectorAll('button');
+          srcBtns.forEach((btn, j) => {
+            if (dstBtns[j]) dstBtns[j].classList.toggle('active', btn.classList.contains('active'));
+          });
+        });
+      }
+
+      async function renderElementViaSvgForeignObject(el, scale = 2) {
+        const rect = el.getBoundingClientRect();
+        const width = Math.ceil(rect.width);
+        const height = Math.ceil(rect.height);
+
+        const clone = el.cloneNode(true);
+        syncCloneVisualState(el, clone);
+
+        const origInputs = Array.from(el.querySelectorAll('input, textarea'));
+        const cloneInputs = Array.from(clone.querySelectorAll('input, textarea'));
+        origInputs.forEach((src, i) => {
+          const dst = cloneInputs[i];
+          if (!dst) return;
+          const cs = window.getComputedStyle(src);
+          const div = document.createElement('div');
+          div.textContent = src.value || '';
+          div.style.width = cs.width;
+          div.style.height = cs.height;
+          div.style.fontFamily = cs.fontFamily;
+          div.style.fontSize = cs.fontSize;
+          div.style.fontWeight = cs.fontWeight;
+          div.style.color = src.closest('.pillar-card.is-selected') && src.classList.contains('pillar-circle-input')
+            ? '#ffffff'
+            : cs.color;
+          div.style.textAlign = cs.textAlign;
+          div.style.borderBottom = cs.borderBottom;
+          div.style.padding = cs.padding;
+          div.style.display = 'flex';
+          div.style.alignItems = dst.tagName.toLowerCase() === 'textarea' ? 'flex-start' : 'center';
+          div.style.justifyContent =
+            cs.textAlign === 'right' ? 'flex-end' : cs.textAlign === 'center' ? 'center' : 'flex-start';
+          div.style.boxSizing = 'border-box';
+          div.style.lineHeight = '1.35';
+          dst.replaceWith(div);
+        });
+
+        clone.querySelectorAll('.no-print').forEach((n) => n.remove());
+
+        const styleTags = Array.from(document.querySelectorAll('style'))
+          .map((s) => `<style>${s.textContent}</style>`)
+          .join('');
+
+        const xhtml = `
+          <div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;background:#e4f0fc;">
+            ${styleTags}
+            ${clone.outerHTML}
+          </div>
+        `;
+
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+            <foreignObject width="100%" height="100%">${xhtml}</foreignObject>
+          </svg>
+        `;
+
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        try {
+          const img = new Image();
+          img.decoding = 'async';
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = url;
+          });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(width * scale);
+          canvas.height = Math.round(height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#e4f0fc';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const sample = ctx.getImageData(Math.floor(canvas.width / 2), 20, 1, 1).data;
+          if (sample[3] === 0) throw new Error('Empty foreignObject canvas');
+          return canvas;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      async function captureSurveySheetCanvas(scale = 2.2) {
+        const sheetEl = document.getElementById('financialSurveyForm');
+
+        try {
+          return await renderElementViaSvgForeignObject(sheetEl, Math.min(2, scale));
+        } catch (_) {}
+
+        const controls = Array.from(sheetEl.querySelectorAll('input, textarea'));
+        const replacements = [];
+
+        sheetEl.classList.add('is-capturing-sheet');
+
+        controls.forEach((ctrl) => {
+          const typeAttr = (ctrl.getAttribute('type') || '').toLowerCase();
+          if (typeAttr === 'hidden' || typeAttr === 'checkbox' || typeAttr === 'radio') return;
+          const rect = ctrl.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+
+          const computed = window.getComputedStyle(ctrl);
+          const hasValue = String(ctrl.value || '').trim().length > 0;
+          const box = document.createElement('div');
+          box.className = 'snapshot-field-box';
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = hasValue ? String(ctrl.value) : '';
+          textSpan.style.display = 'inline-block';
+          textSpan.style.lineHeight = '1.3';
+          box.appendChild(textSpan);
+
+          const isTextarea = ctrl.tagName.toLowerCase() === 'textarea';
+          const isLineInput = ctrl.classList.contains('line-input');
+          const isGoalInput = ctrl.classList.contains('goal-pill-input');
+          const isPillarInput = ctrl.classList.contains('pillar-circle-input');
+
+          box.style.width = `${rect.width}px`;
+          box.style.height = `${rect.height}px`;
+          box.style.fontSize = computed.fontSize;
+          box.style.fontWeight = hasValue ? (isGoalInput ? '700' : '600') : '400';
+          box.style.textAlign = computed.textAlign || 'left';
+
+          if (isPillarInput) {
+            const isSelected = Boolean(ctrl.closest('.pillar-card')?.classList.contains('is-selected'));
+            box.style.justifyContent = 'center';
+            box.style.alignItems = 'center';
+            box.style.borderRadius = '9999px';
+            box.style.color = isSelected ? '#ffffff' : '#0b1f4c';
+            box.style.fontSize = '1.05rem';
+            box.style.fontWeight = '800';
+            box.style.padding = '0';
+          } else if (isTextarea) {
+            box.style.alignItems = 'flex-start';
+            box.style.justifyContent = 'flex-start';
+            box.style.padding = '8px 12px';
+          } else if (isLineInput) {
+            box.style.borderBottom = '1.5px solid #163269';
+            box.style.padding = '0 6px 2px';
+            box.style.alignItems = 'center';
+            box.style.justifyContent = computed.textAlign === 'right' ? 'flex-end' : computed.textAlign === 'center' ? 'center' : 'flex-start';
+          } else if (isGoalInput) {
+            box.style.padding = '0 12px';
+            box.style.alignItems = 'center';
+            box.style.justifyContent = computed.textAlign === 'right' ? 'flex-end' : 'flex-start';
+          }
+
+          ctrl.style.display = 'none';
+          ctrl.parentNode.insertBefore(box, ctrl.nextSibling);
+          replacements.push({ ctrl, box });
+        });
+
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        try {
+          return await window.html2canvas(sheetEl, {
+            scale,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: '#e4f0fc',
+            logging: false,
+            scrollX: 0,
+            scrollY: -window.scrollY,
+          });
+        } finally {
+          replacements.forEach(({ ctrl, box }) => {
+            if (box.parentNode) box.parentNode.removeChild(box);
+            ctrl.style.display = '';
+          });
+          sheetEl.classList.remove('is-capturing-sheet');
+        }
+      }
+
+      async function handleSaveAsPng() {
+        setExportButtonsDisabled(true);
+        showToast('กำลังสร้างไฟล์รูปภาพ PNG เหมือนรูปเป๊ะ...');
+        try {
+          const ready = await waitForExportLibraries(false);
+          if (!ready) {
+            showToast('ไม่สามารถโหลดไลบรารีสร้างรูปภาพได้ กรุณาใช้ปุ่ม "พิมพ์ / PDF"');
+            return;
+          }
+          const canvas = await captureSurveySheetCanvas(2.2);
+          const fileName = `${buildExportBaseName()}.png`;
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast(`ดาวน์โหลด "${fileName}" เรียบร้อยแล้ว`);
+          }, 'image/png', 1.0);
+        } catch (err) {
+          console.error(err);
+          showToast('เกิดข้อผิดพลาดในการเซฟเป็นรูปภาพ');
+        } finally {
+          setExportButtonsDisabled(false);
+        }
+      }
+
+      async function handleSaveAsPdf() {
+        setExportButtonsDisabled(true);
+        showToast('กำลังสร้างไฟล์ PDF ขนาด A4...');
+        try {
+          const ready = await waitForExportLibraries(true);
+          if (!ready) {
+            showToast('ไม่สามารถโหลดไลบรารีสร้าง PDF ได้ กรุณาใช้ปุ่ม "พิมพ์ / PDF"');
+            return;
+          }
+          const canvas = await captureSurveySheetCanvas(2.2);
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+          const pageWidthMm = pdf.internal.pageSize.getWidth();
+          const pageHeightMm = pdf.internal.pageSize.getHeight();
+          const marginMm = 6;
+          const printableWidthMm = pageWidthMm - marginMm * 2;
+          const printableHeightMm = pageHeightMm - marginMm * 2;
+          const pxPerMm = canvas.width / printableWidthMm;
+          const pageHeightPx = Math.floor(printableHeightMm * pxPerMm);
+
+          let renderedHeightPx = 0;
+          let pageIndex = 0;
+          while (renderedHeightPx < canvas.height) {
+            const sliceHeightPx = Math.min(pageHeightPx, canvas.height - renderedHeightPx);
+            const pageCanvas = document.createElement('canvas');
+            pageCanvas.width = canvas.width;
+            pageCanvas.height = sliceHeightPx;
+            const pageCtx = pageCanvas.getContext('2d');
+            pageCtx.fillStyle = '#e4f0fc';
+            pageCtx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+            pageCtx.drawImage(canvas, 0, renderedHeightPx, canvas.width, sliceHeightPx, 0, 0, canvas.width, sliceHeightPx);
+            if (pageIndex > 0) pdf.addPage();
+            pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', marginMm, marginMm, printableWidthMm, sliceHeightPx / pxPerMm, undefined, 'FAST');
+            renderedHeightPx += sliceHeightPx;
+            pageIndex += 1;
+          }
+
+          const fileName = `${buildExportBaseName()}.pdf`;
+          pdf.save(fileName);
+          showToast(`ดาวน์โหลด "${fileName}" เรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error(err);
+          showToast('เกิดข้อผิดพลาดในการสร้างไฟล์ PDF');
+        } finally {
+          setExportButtonsDisabled(false);
+        }
+      }
+
+      ['btnSavePng', 'btnBottomSavePng'].forEach((id) => document.getElementById(id)?.addEventListener('click', handleSaveAsPng));
+      ['btnSavePdfFile', 'btnBottomSavePdf'].forEach((id) => document.getElementById(id)?.addEventListener('click', handleSaveAsPdf));
+
+      document.getElementById('btnResetForm').addEventListener('click', () => {
+        form.reset();
+        state.pillars.clear();
+        state.pillarNumbers = { life: '', medical: '', critical: '', retirement: '' };
+        state.importance = { q1: null, q2: null, q3: null, q4: null };
+        state.manualTotalOverride = false;
+        state.manualNeedOverride = false;
+        state.createdAt = new Date().toISOString();
+        renderPillars();
+        ['q1', 'q2', 'q3', 'q4'].forEach(renderImportance);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        showToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+      });
+
+      function serializeSurveyData() {
+        const fields = {};
+        form.querySelectorAll('input, textarea').forEach((el) => {
+          if (el.id) fields[el.id] = el.value;
+        });
+        return {
+          createdAt: state.createdAt,
+          fields,
+          pillars: Array.from(state.pillars),
+          pillarNumbers: { ...state.pillarNumbers },
+          importance: { ...state.importance },
+          manualTotalOverride: state.manualTotalOverride,
+          manualNeedOverride: state.manualNeedOverride,
+        };
+      }
+
+      function applySurveyData(parsed) {
+        if (!parsed) return;
+        form.reset();
+        if (parsed.createdAt) state.createdAt = parsed.createdAt;
+        if (parsed.fields) {
+          Object.entries(parsed.fields).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+          });
+        }
+        state.pillars = new Set(Array.isArray(parsed.pillars) ? parsed.pillars : []);
+        state.pillarNumbers = { life: '', medical: '', critical: '', retirement: '', ...(parsed.pillarNumbers || {}) };
+        state.importance = { q1: null, q2: null, q3: null, q4: null, ...(parsed.importance || {}) };
+        state.manualTotalOverride = Boolean(parsed.manualTotalOverride);
+        state.manualNeedOverride = Boolean(parsed.manualNeedOverride);
+        renderPillars();
+        ['q1', 'q2', 'q3', 'q4'].forEach(renderImportance);
+        saveToLocalStorage();
+      }
+
+      function saveToLocalStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeSurveyData()));
+        } catch (_) {}
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          applySurveyData(JSON.parse(raw));
+        } catch (_) {}
+      }
+
+      window.FinancialSurveyApp = {
+        showToast,
+        serializeSurveyData,
+        applySurveyData,
+      };
+
+      form.querySelectorAll('input, textarea').forEach((el) => el.addEventListener('input', saveToLocalStorage));
+      loadFromLocalStorage();
+    })();
+  </script>
+</body>
+</html>
