@@ -291,7 +291,7 @@
   <div class="no-print max-w-[920px] mx-auto mb-3 bg-white/95 backdrop-blur border border-blue-200/90 rounded-2xl shadow-md px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
     <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-navyDeep">
       <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-      <span>โหมดกรอกและเซฟเหมือนรูปเป๊ะ</span>
+      <span>โหมดกรอกข้อความอิสระ &amp; เซฟเหมือนรูปเป๊ะ</span>
       <button
         type="button"
         id="btnToggleAutoSave"
@@ -437,7 +437,7 @@
             </div>
             <div class="md:col-span-2 flex items-end gap-2">
               <label for="age" class="whitespace-nowrap shrink-0">อายุ</label>
-              <input id="age" name="age" type="number" min="0" max="120" class="line-input flex-1 text-center" />
+              <input id="age" name="age" type="text" class="line-input flex-1 text-center" />
             </div>
             <div class="md:col-span-4 flex items-end gap-2">
               <label for="status" class="whitespace-nowrap shrink-0">สถานภาพ</label>
@@ -480,21 +480,21 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
             <div class="lg:col-span-4 flex items-end gap-2">
               <label for="monthlyIncome" class="whitespace-nowrap shrink-0">รายได้ต่อเดือน</label>
-              <input id="monthlyIncome" name="monthlyIncome" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+              <input id="monthlyIncome" name="monthlyIncome" type="text" class="line-input flex-1 text-right currency-field" />
             </div>
             <div class="lg:col-span-4 flex items-end gap-2">
               <label for="familyIncome" class="whitespace-nowrap shrink-0">รายได้ของครอบครัว</label>
-              <input id="familyIncome" name="familyIncome" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+              <input id="familyIncome" name="familyIncome" type="text" class="line-input flex-1 text-right currency-field" />
             </div>
             <div class="lg:col-span-4 flex items-end gap-2">
               <div class="flex items-end gap-1 flex-1">
                 <label for="husbandPct" class="whitespace-nowrap shrink-0">สามี</label>
-                <input id="husbandPct" name="husbandPct" type="number" min="0" max="100" class="line-input w-full text-center" />
+                <input id="husbandPct" name="husbandPct" type="text" class="line-input w-full text-center" />
                 <span class="shrink-0">%</span>
               </div>
               <div class="flex items-end gap-1 flex-1">
                 <label for="wifePct" class="whitespace-nowrap shrink-0">ภรรยา</label>
-                <input id="wifePct" name="wifePct" type="number" min="0" max="100" class="line-input w-full text-center" />
+                <input id="wifePct" name="wifePct" type="text" class="line-input w-full text-center" />
                 <span class="shrink-0">%</span>
               </div>
             </div>
@@ -503,22 +503,22 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
             <div class="md:col-span-5 flex items-end gap-2">
               <label for="monthlyExpense" class="whitespace-nowrap shrink-0">ค่าใช้จ่ายต่อเดือน</label>
-              <input id="monthlyExpense" name="monthlyExpense" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+              <input id="monthlyExpense" name="monthlyExpense" type="text" class="line-input flex-1 text-right currency-field" />
             </div>
             <div class="md:col-span-7 flex items-end gap-2">
               <label for="debtBurden" class="whitespace-nowrap shrink-0">ภาระหนี้สิน</label>
-              <input id="debtBurden" name="debtBurden" type="text" inputmode="numeric" class="line-input flex-1 text-right currency-field" />
+              <input id="debtBurden" name="debtBurden" type="text" class="line-input flex-1 text-right currency-field" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
             <div class="md:col-span-5 flex items-end gap-2">
               <label for="retireAge" class="whitespace-nowrap shrink-0">อายุที่วางแผนเกษียณ</label>
-              <input id="retireAge" name="retireAge" type="number" min="20" max="100" class="line-input flex-1 text-center" />
+              <input id="retireAge" name="retireAge" type="text" class="line-input flex-1 text-center" />
             </div>
             <div class="md:col-span-7 flex items-end gap-2">
               <label for="postRetireYears" class="whitespace-nowrap shrink-0">จำนวนปีที่ต้องการมีรายได้หลังเกษียณ</label>
-              <input id="postRetireYears" name="postRetireYears" type="number" min="1" max="60" class="line-input flex-1 text-center" />
+              <input id="postRetireYears" name="postRetireYears" type="text" class="line-input flex-1 text-center" />
             </div>
           </div>
         </section>
@@ -552,7 +552,7 @@
                 เน้นให้ความคุ้มครองชีวิต<br />คุ้มครองรายได้ของ<br />ครอบครัวและภาระหนี้สิน
               </p>
               <div class="mt-2 pillar-circle">
-                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ คุ้มครองชีวิต" class="pillar-circle-input" data-pillar-input="life" />
+                <input type="text" maxlength="4" aria-label="ข้อความหรือลำดับ คุ้มครองชีวิต" class="pillar-circle-input" data-pillar-input="life" />
               </div>
             </div>
 
@@ -588,7 +588,7 @@
                 เน้นให้ความคุ้มครอง<br />ค่ารักษาพยาบาลและ<br />ค่าชดเชยรายวัน
               </p>
               <div class="mt-2 pillar-circle">
-                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ ค่ารักษาพยาบาล" class="pillar-circle-input" data-pillar-input="medical" />
+                <input type="text" maxlength="4" aria-label="ข้อความหรือลำดับ ค่ารักษาพยาบาล" class="pillar-circle-input" data-pillar-input="medical" />
               </div>
             </div>
 
@@ -613,7 +613,7 @@
                 เน้นให้ความคุ้มครอง<br />แบบเงินก้อนกรณีตรวจพบ<br />โรคร้ายแรง
               </p>
               <div class="mt-2 pillar-circle">
-                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ โรคร้ายแรง" class="pillar-circle-input" data-pillar-input="critical" />
+                <input type="text" maxlength="4" aria-label="ข้อความหรือลำดับ โรคร้ายแรง" class="pillar-circle-input" data-pillar-input="critical" />
               </div>
             </div>
 
@@ -640,7 +640,7 @@
                 เน้นในเรื่องการเก็บออม<br />เพื่อการเกษียณอายุ
               </p>
               <div class="mt-2 pillar-circle">
-                <input type="text" inputmode="numeric" maxlength="2" aria-label="ตัวเลขลำดับ เกษียณอายุ" class="pillar-circle-input" data-pillar-input="retirement" />
+                <input type="text" maxlength="4" aria-label="ข้อความหรือลำดับ เกษียณอายุ" class="pillar-circle-input" data-pillar-input="retirement" />
               </div>
             </div>
           </div>
@@ -717,7 +717,7 @@
                 </div>
                 <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">Want <span class="font-semibold text-[#B91C36]">(ต้องการ)</span></span>
                 <div class="flex-1 rounded-xl border-[2px] border-[#C81E3A] bg-white">
-                  <input id="wantAmount" name="wantAmount" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                  <input id="wantAmount" name="wantAmount" type="text" class="goal-pill-input text-right currency-field" />
                 </div>
                 <div class="hidden sm:block w-5 shrink-0"></div>
               </div>
@@ -735,7 +735,7 @@
                 </div>
                 <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">Have <span class="font-normal text-[11px]">เงินทุนประกันที่มีอยู่แล้ว</span></span>
                 <div class="flex-1 rounded-xl border-[2px] border-[#5CA4D6] bg-white">
-                  <input id="haveInsurance" name="haveInsurance" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                  <input id="haveInsurance" name="haveInsurance" type="text" class="goal-pill-input text-right currency-field" />
                 </div>
                 <div class="hidden sm:block w-5 shrink-0"></div>
               </div>
@@ -746,7 +746,7 @@
                 </div>
                 <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">เงินฝาก / ทรัพย์สินอื่นๆ</span>
                 <div class="flex-1 rounded-xl border-[2px] border-[#5CA4D6] bg-white">
-                  <input id="haveAssets" name="haveAssets" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                  <input id="haveAssets" name="haveAssets" type="text" class="goal-pill-input text-right currency-field" />
                 </div>
                 <div class="hidden sm:block w-5 shrink-0"></div>
               </div>
@@ -755,7 +755,7 @@
                 <div class="w-[38px] shrink-0"></div>
                 <span class="text-sm font-extrabold text-[#071940] w-36 sm:w-40 shrink-0 text-right pr-2">รวม</span>
                 <div class="flex-1 rounded-xl border-[2px] border-[#0F2D68] bg-white">
-                  <input id="haveTotal" name="haveTotal" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field font-bold" />
+                  <input id="haveTotal" name="haveTotal" type="text" class="goal-pill-input text-right currency-field font-bold" />
                 </div>
                 <div class="hidden sm:block w-5 shrink-0"></div>
               </div>
@@ -766,7 +766,7 @@
                 </div>
                 <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">Need <span class="font-semibold text-[#B91C36]">(จำเป็นต้องทำ)</span></span>
                 <div class="flex-1 rounded-xl border-[2px] border-[#C81E3A] bg-white">
-                  <input id="needAmount" name="needAmount" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                  <input id="needAmount" name="needAmount" type="text" class="goal-pill-input text-right currency-field" />
                 </div>
                 <div class="hidden sm:block w-5 shrink-0"></div>
               </div>
@@ -777,7 +777,7 @@
                 </div>
                 <span class="text-xs sm:text-sm font-bold text-[#071940] w-36 sm:w-40 shrink-0">เงินออมสบายๆ (ต่อเดือน/ต่อปี)</span>
                 <div class="flex-1 rounded-xl border-[2px] border-[#C81E3A] bg-white">
-                  <input id="comfortableSaving" name="comfortableSaving" type="text" inputmode="numeric" class="goal-pill-input text-right currency-field" />
+                  <input id="comfortableSaving" name="comfortableSaving" type="text" class="goal-pill-input text-right currency-field" />
                 </div>
                 <div class="hidden sm:block w-5 shrink-0"></div>
               </div>
@@ -879,7 +879,7 @@
     </div>
   </div>
 
-  <!-- Cloud Firestore (Modular v11) with Auto-Save + Prev/Next Carousel -->
+  <!-- Cloud Firestore (Modular v11) with Auto-Save + Prev/Next Carousel (Sorted by Name ก-ฮ) -->
   <script type="module">
     import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
     import {
@@ -891,7 +891,6 @@
       getDocs,
       deleteDoc,
       query,
-      orderBy,
       limit,
     } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
@@ -953,6 +952,27 @@
         : 'text-[11px] bg-slate-100 text-slate-600 border border-slate-300 px-2.5 py-0.5 rounded-full cursor-pointer transition';
     }
 
+    function getRecordSortName(record) {
+      return String(record?.fullName || record?.data?.fields?.fullName || '').trim();
+    }
+
+    function sortRecordsByName(list) {
+      return [...list].sort((a, b) => {
+        const nameA = getRecordSortName(a);
+        const nameB = getRecordSortName(b);
+
+        if (!nameA && !nameB) {
+          return String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''));
+        }
+        if (!nameA) return 1;
+        if (!nameB) return -1;
+
+        const cmp = nameA.localeCompare(nameB, 'th', { sensitivity: 'base' });
+        if (cmp !== 0) return cmp;
+        return String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''));
+      });
+    }
+
     function updateActiveDocLabel() {
       if (historyActiveDocLabel) {
         historyActiveDocLabel.textContent = activeDocId
@@ -994,7 +1014,7 @@
       const idx = recordsList.findIndex((r) => r.id === record.id);
       if (idx >= 0) recordsList[idx] = { ...recordsList[idx], ...record };
       else recordsList.unshift(record);
-      recordsList.sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')));
+      recordsList = sortRecordsByName(recordsList);
     }
 
     async function saveSurveyToFirestore({ silent = false } = {}) {
@@ -1079,9 +1099,10 @@
 
     async function fetchRecordsList({ quiet = false } = {}) {
       try {
-        const q = query(surveysCol, orderBy('updatedAt', 'desc'), limit(50));
+        const q = query(surveysCol, limit(50));
         const snap = await getDocs(q);
-        recordsList = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        const rawList = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        recordsList = sortRecordsByName(rawList);
         updateActiveDocLabel();
         if (!quiet) setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
         return recordsList;
@@ -1307,10 +1328,15 @@
         return Math.round(num).toLocaleString('en-US');
       }
 
+      function isPureNumericText(val) {
+        return /^[+-]?[\d,]+(?:\.\d+)?$/.test(String(val || '').trim());
+      }
+
       document.querySelectorAll('.currency-field').forEach((field) => {
         field.addEventListener('blur', () => {
-          const parsed = parseNum(field.value);
-          if (field.value.trim() !== '' && parsed > 0) field.value = formatNum(parsed);
+          const raw = field.value.trim();
+          const parsed = parseNum(raw);
+          if (raw !== '' && isPureNumericText(raw) && parsed > 0) field.value = formatNum(parsed);
           notifyChange();
         });
       });
@@ -1342,10 +1368,10 @@
         if (numInput) {
           numInput.addEventListener('click', (e) => e.stopPropagation());
           numInput.addEventListener('input', () => {
-            const digitsOnly = numInput.value.replace(/[^0-9]/g, '').slice(0, 2);
-            numInput.value = digitsOnly;
-            state.pillarNumbers[pillarKey] = digitsOnly;
-            if (digitsOnly !== '') state.pillars.add(pillarKey);
+            const textVal = numInput.value.slice(0, 4);
+            numInput.value = textVal;
+            state.pillarNumbers[pillarKey] = textVal;
+            if (textVal.trim() !== '') state.pillars.add(pillarKey);
             renderPillars();
             notifyChange();
           });
@@ -1356,7 +1382,7 @@
         document.querySelectorAll('.pillar-card').forEach((card) => {
           const pillarKey = card.getAttribute('data-pillar');
           const numVal = state.pillarNumbers[pillarKey] || '';
-          const selected = state.pillars.has(pillarKey) || numVal !== '';
+          const selected = state.pillars.has(pillarKey) || numVal.trim() !== '';
           card.classList.toggle('is-selected', selected);
           card.setAttribute('aria-pressed', String(selected));
           const numInput = card.querySelector('.pillar-circle-input');
@@ -1426,7 +1452,7 @@
         const monthlyIncome = parseNum(document.getElementById('monthlyIncome').value);
         const postRetireYears = parseNum(document.getElementById('postRetireYears').value);
         if (monthlyIncome <= 0 || postRetireYears <= 0) {
-          showToast('กรุณากรอก "รายได้ต่อเดือน" และ "จำนวนปีที่ต้องการมีรายได้หลังเกษียณ" ก่อนครับ');
+          showToast('กรุณากรอกตัวเลขใน "รายได้ต่อเดือน" และ "จำนวนปีที่ต้องการมีรายได้หลังเกษียณ" ก่อนครับ');
           return;
         }
         const reserveNeeded = monthlyIncome * postRetireYears * 12;
@@ -1458,7 +1484,7 @@
         const val = (id) => document.getElementById(id)?.value?.trim() || '-';
         const pillars = Object.keys(PILLAR_LABELS)
           .filter((k) => state.pillars.has(k) || state.pillarNumbers[k])
-          .map((k) => (state.pillarNumbers[k] ? `${PILLAR_LABELS[k]} (#${state.pillarNumbers[k]})` : PILLAR_LABELS[k]))
+          .map((k) => (state.pillarNumbers[k] ? `${PILLAR_LABELS[k]} (${state.pillarNumbers[k]})` : PILLAR_LABELS[k]))
           .join(', ') || 'ยังไม่ได้เลือก';
 
         const qLines = Object.keys(QUESTION_LABELS).map((qKey) => `  ${QUESTION_LABELS[qKey]} -> [${state.importance[qKey] || 'ยังไม่ได้เลือก'}]`);
