@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
@@ -288,17 +288,24 @@
 <body class="min-h-screen py-3 px-2 sm:py-6 sm:px-6">
 
   <!-- Top Utility Toolbar -->
-  <div class="no-print max-w-[920px] mx-auto mb-4 bg-white/95 backdrop-blur border border-blue-200/90 rounded-2xl shadow-md px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+  <div class="no-print max-w-[920px] mx-auto mb-3 bg-white/95 backdrop-blur border border-blue-200/90 rounded-2xl shadow-md px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
     <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-navyDeep">
       <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
       <span>โหมดกรอกและเซฟเหมือนรูปเป๊ะ</span>
-      <span id="autoSaveBadge" class="hidden sm:inline-block text-[11px] bg-blue-50 text-axaBlue border border-blue-200 px-2 py-0.5 rounded-full">บันทึกอัตโนมัติ</span>
+      <button
+        type="button"
+        id="btnToggleAutoSave"
+        class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full cursor-pointer transition"
+        title="เปิด/ปิด การเซฟขึ้น Firestore อัตโนมัติ"
+      >
+        Auto-Save Cloud: เปิด
+      </button>
       <span id="firestoreStatusBadge" class="text-[11px] bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-full">Firestore: กำลังเชื่อม...</span>
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
       <button type="button" id="btnSaveFirestore" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer">
-        <span>บันทึกขึ้น Firestore</span>
+        <span>บันทึกทันที</span>
       </button>
       <button type="button" id="btnOpenHistory" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">
         <span>ประวัติ</span>
@@ -316,13 +323,62 @@
         <span>พิมพ์ / PDF</span>
       </button>
       <button type="button" id="btnSavePng" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
-        <span>เซฟเป็นรูป (PNG)</span>
+        <span>PNG</span>
       </button>
       <button type="button" id="btnSavePdfFile" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">
-        <span>เซฟเป็น PDF</span>
+        <span>PDF</span>
       </button>
       <button type="button" id="btnResetForm" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-crimsonAccent border border-rose-200 transition cursor-pointer">
         <span>ล้างข้อมูล</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Left/Right Record Carousel Bar -->
+  <div class="no-print max-w-[920px] mx-auto mb-4 bg-navyDeep text-white rounded-2xl shadow-md px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="btnPrevPerson"
+        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+        aria-label="ดูข้อมูลคนก่อนหน้า"
+      >
+        <span>← คนก่อนหน้า</span>
+      </button>
+      <button
+        type="button"
+        id="btnNextPerson"
+        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+        aria-label="ดูข้อมูลคนถัดไป"
+      >
+        <span>คนถัดไป →</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2.5 min-w-0 flex-1 justify-center">
+      <span id="personCounterBadge" class="text-xs font-extrabold bg-skyAccent/25 text-sky-200 border border-sky-300/40 px-2.5 py-1 rounded-full shrink-0">
+        0 / 0
+      </span>
+      <span id="personCurrentName" class="text-xs sm:text-sm font-bold truncate">
+        รายการใหม่ (ยังไม่ได้บันทึก)
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="btnRefreshPeople"
+        class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 transition cursor-pointer"
+        title="รีเฟรชรายชื่อจาก Firestore"
+      >
+        รีเฟรช
+      </button>
+      <button
+        type="button"
+        id="btnAddNewPerson"
+        class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white transition cursor-pointer"
+      >
+        + คนใหม่
       </button>
     </div>
   </div>
@@ -823,7 +879,7 @@
     </div>
   </div>
 
-  <!-- Cloud Firestore (Modular v11) -->
+  <!-- Cloud Firestore (Modular v11) with Auto-Save + Prev/Next Carousel -->
   <script type="module">
     import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
     import {
@@ -840,6 +896,7 @@
     } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
     const COLLECTION_NAME = 'financial_surveys';
+    const AUTO_SAVE_DELAY_MS = 1200;
 
     const firebaseConfig = {
       apiKey: 'AIzaSyBfz9eZVukWm8JaarG7FrM9Riq8sds-teU',
@@ -860,8 +917,18 @@
     const historyModal = document.getElementById('historyModal');
     const historyListContainer = document.getElementById('historyListContainer');
     const historyActiveDocLabel = document.getElementById('historyActiveDocLabel');
+    const btnToggleAutoSave = document.getElementById('btnToggleAutoSave');
+    const btnPrevPerson = document.getElementById('btnPrevPerson');
+    const btnNextPerson = document.getElementById('btnNextPerson');
+    const personCounterBadge = document.getElementById('personCounterBadge');
+    const personCurrentName = document.getElementById('personCurrentName');
 
     let activeDocId = null;
+    let recordsList = [];
+    let autoSaveEnabled = true;
+    let autoSaveTimer = null;
+    let isSaving = false;
+    let isApplyingData = false;
 
     function setFirestoreStatus(text, tone = 'ready') {
       if (!statusBadge) return;
@@ -878,21 +945,67 @@
       }
     }
 
+    function renderAutoSaveToggle() {
+      if (!btnToggleAutoSave) return;
+      btnToggleAutoSave.textContent = autoSaveEnabled ? 'Auto-Save Cloud: เปิด' : 'Auto-Save Cloud: ปิด';
+      btnToggleAutoSave.className = autoSaveEnabled
+        ? 'text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full cursor-pointer transition'
+        : 'text-[11px] bg-slate-100 text-slate-600 border border-slate-300 px-2.5 py-0.5 rounded-full cursor-pointer transition';
+    }
+
     function updateActiveDocLabel() {
-      if (!historyActiveDocLabel) return;
-      historyActiveDocLabel.textContent = activeDocId
-        ? `กำลังแก้ไขเอกสาร: ${COLLECTION_NAME}/${activeDocId}`
-        : `โหมดสร้างเอกสารใหม่ (${COLLECTION_NAME})`;
+      if (historyActiveDocLabel) {
+        historyActiveDocLabel.textContent = activeDocId
+          ? `กำลังแก้ไขเอกสาร: ${COLLECTION_NAME}/${activeDocId}`
+          : `โหมดสร้างเอกสารใหม่ (${COLLECTION_NAME})`;
+      }
+      const total = recordsList.length;
+      const currentIdx = activeDocId ? recordsList.findIndex((r) => r.id === activeDocId) : -1;
+      const api = window.FinancialSurveyApp;
+      const liveName = api?.serializeSurveyData?.().fields?.fullName?.trim();
+
+      if (personCounterBadge) {
+        personCounterBadge.textContent = total > 0 ? `${currentIdx >= 0 ? currentIdx + 1 : '-'} / ${total}` : '0 / 0';
+      }
+      if (personCurrentName) {
+        if (currentIdx >= 0) {
+          personCurrentName.textContent = liveName || recordsList[currentIdx].fullName || `รายการที่ ${currentIdx + 1}`;
+        } else {
+          personCurrentName.textContent = liveName ? `รายการใหม่: ${liveName}` : 'รายการใหม่ (ยังไม่ได้บันทึก)';
+        }
+      }
+      if (btnPrevPerson) {
+        btnPrevPerson.disabled = total === 0 || currentIdx === 0;
+      }
+      if (btnNextPerson) {
+        btnNextPerson.disabled = total === 0 || (currentIdx >= 0 && currentIdx >= total - 1);
+      }
     }
 
-    function getSurveyApi() {
-      return window.FinancialSurveyApp || null;
+    function hasAnyFormData(snapshot) {
+      const f = snapshot?.fields || {};
+      const anyText = Object.values(f).some((v) => String(v || '').trim() !== '');
+      const anyPillar = (snapshot?.pillars || []).length > 0 || Object.values(snapshot?.pillarNumbers || {}).some((v) => String(v || '').trim() !== '');
+      const anyImp = Object.values(snapshot?.importance || {}).some((v) => v !== null && v !== undefined);
+      return anyText || anyPillar || anyImp;
     }
 
-    async function saveSurveyToFirestore() {
-      const api = getSurveyApi();
+    function upsertLocalRecordList(record) {
+      const idx = recordsList.findIndex((r) => r.id === record.id);
+      if (idx >= 0) recordsList[idx] = { ...recordsList[idx], ...record };
+      else recordsList.unshift(record);
+      recordsList.sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')));
+    }
+
+    async function saveSurveyToFirestore({ silent = false } = {}) {
+      const api = window.FinancialSurveyApp;
       if (!api) return;
 
+      const snapshot = api.serializeSurveyData();
+      if (silent && !hasAnyFormData(snapshot)) return;
+      if (isSaving) return;
+
+      isSaving = true;
       const btnSaveTop = document.getElementById('btnSaveFirestore');
       const btnSaveBottom = document.getElementById('btnBottomSaveFirestore');
       [btnSaveTop, btnSaveBottom].forEach((b) => {
@@ -902,11 +1015,10 @@
         }
       });
 
-      setFirestoreStatus('Firestore: กำลังบันทึก...', 'busy');
-      api.showToast('กำลังบันทึกข้อมูลขึ้น Firestore...');
+      setFirestoreStatus(silent ? 'Auto-Save: กำลังบันทึก...' : 'Firestore: กำลังบันทึก...', 'busy');
+      if (!silent) api.showToast('กำลังบันทึกข้อมูลขึ้น Firestore...');
 
       try {
-        const snapshot = api.serializeSurveyData();
         const nowIso = new Date().toISOString();
         const payload = {
           fullName: snapshot.fields?.fullName || '',
@@ -917,23 +1029,28 @@
           data: snapshot,
         };
 
+        let savedId = activeDocId;
         if (activeDocId) {
           payload.docId = activeDocId;
           await setDoc(doc(db, COLLECTION_NAME, activeDocId), payload, { merge: true });
         } else {
           const createdRef = await addDoc(surveysCol, payload);
-          activeDocId = createdRef.id;
-          await setDoc(createdRef, { docId: createdRef.id }, { merge: true });
+          savedId = createdRef.id;
+          activeDocId = savedId;
+          payload.docId = savedId;
+          await setDoc(createdRef, { docId: savedId }, { merge: true });
         }
 
+        upsertLocalRecordList({ id: savedId, ...payload });
         updateActiveDocLabel();
-        setFirestoreStatus('Firestore: บันทึกแล้ว', 'ok');
-        api.showToast('บันทึกขึ้น Firestore เรียบร้อยแล้ว');
+        setFirestoreStatus(silent ? 'Auto-Save: บันทึกแล้ว' : 'Firestore: บันทึกแล้ว', 'ok');
+        if (!silent) api.showToast('บันทึกขึ้น Firestore เรียบร้อยแล้ว');
       } catch (err) {
         console.error('Firestore save error:', err);
         setFirestoreStatus('Firestore: บันทึกไม่สำเร็จ', 'err');
-        api.showToast('บันทึกขึ้น Firestore ไม่สำเร็จ กรุณาตรวจสอบ Firestore Rules');
+        if (!silent) api.showToast('บันทึกขึ้น Firestore ไม่สำเร็จ กรุณาตรวจสอบ Firestore Rules');
       } finally {
+        isSaving = false;
         [btnSaveTop, btnSaveBottom].forEach((b) => {
           if (b) {
             b.disabled = false;
@@ -941,6 +1058,15 @@
           }
         });
       }
+    }
+
+    function scheduleAutoSave() {
+      if (!autoSaveEnabled || isApplyingData) return;
+      clearTimeout(autoSaveTimer);
+      setFirestoreStatus('Auto-Save: รอบันทึก...', 'busy');
+      autoSaveTimer = setTimeout(() => {
+        saveSurveyToFirestore({ silent: true });
+      }, AUTO_SAVE_DELAY_MS);
     }
 
     function escapeHtml(str) {
@@ -951,97 +1077,148 @@
         .replace(/"/g, '&quot;');
     }
 
-    async function loadHistoryFromFirestore() {
-      const api = getSurveyApi();
-      updateActiveDocLabel();
-      historyListContainer.innerHTML = '<p class="text-sm text-slate-500 text-center py-6">กำลังดึงข้อมูลจาก Firestore...</p>';
-
+    async function fetchRecordsList({ quiet = false } = {}) {
       try {
-        const q = query(surveysCol, orderBy('updatedAt', 'desc'), limit(30));
+        const q = query(surveysCol, orderBy('updatedAt', 'desc'), limit(50));
         const snap = await getDocs(q);
-
-        if (snap.empty) {
-          historyListContainer.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">ยังไม่มีข้อมูลในคอลเลกชัน ${COLLECTION_NAME}</p>`;
-          setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
-          return;
-        }
-
-        const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-
-        historyListContainer.innerHTML = items
-          .map((item) => {
-            const dataObj = item.data || {};
-            const fields = dataObj.fields || {};
-            const name = item.fullName || fields.fullName || 'ไม่ระบุชื่อ-สกุล';
-            const want = item.wantAmount || fields.wantAmount || '-';
-            const need = item.needAmount || fields.needAmount || '-';
-            const updated = item.updatedAt ? new Date(item.updatedAt).toLocaleString('th-TH') : '-';
-            const isCurrent = item.id === activeDocId;
-
-            return `
-              <div class="bg-white border ${isCurrent ? 'border-teal-500 ring-2 ring-teal-200' : 'border-slate-200'} rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-bold text-navyDeep truncate">${escapeHtml(name)}</span>
-                    ${isCurrent ? '<span class="text-[11px] font-semibold text-teal-700">(กำลังเปิดอยู่)</span>' : ''}
-                  </div>
-                  <p class="text-xs text-slate-500 mt-1">อัปเดต: ${escapeHtml(updated)} | ID: ${escapeHtml(item.id)}</p>
-                  <p class="text-xs text-navyDeep mt-0.5">Want: ${escapeHtml(want)} · Need: ${escapeHtml(need)}</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" data-load-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-axaBright hover:bg-axaBlue text-white cursor-pointer">โหลด</button>
-                  <button type="button" data-delete-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-crimsonAccent border border-rose-200 cursor-pointer">ลบ</button>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-
-        historyListContainer.querySelectorAll('[data-load-id]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-load-id');
-            const chosen = items.find((x) => x.id === id);
-            if (!chosen || !chosen.data || !api) return;
-            api.applySurveyData(chosen.data);
-            activeDocId = id;
-            updateActiveDocLabel();
-            historyModal.classList.add('hidden');
-            historyModal.classList.remove('flex');
-            api.showToast(`โหลดข้อมูลของ "${chosen.data.fields?.fullName || id}" แล้ว`);
-          });
-        });
-
-        historyListContainer.querySelectorAll('[data-delete-id]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const id = btn.getAttribute('data-delete-id');
-            if (!confirm(`ต้องการลบเอกสาร ${id} ออกจาก Firestore ใช่หรือไม่?`)) return;
-            try {
-              await deleteDoc(doc(db, COLLECTION_NAME, id));
-              if (activeDocId === id) activeDocId = null;
-              if (api) api.showToast('ลบเอกสารออกจาก Firestore เรียบร้อยแล้ว');
-              await loadHistoryFromFirestore();
-            } catch (err) {
-              console.error('Delete error:', err);
-              if (api) api.showToast('ลบเอกสารไม่สำเร็จ');
-            }
-          });
-        });
-
-        setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
+        recordsList = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        updateActiveDocLabel();
+        if (!quiet) setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
+        return recordsList;
       } catch (err) {
-        console.error('Load history error:', err);
-        historyListContainer.innerHTML = '<p class="text-sm text-rose-600 text-center py-6">ไม่สามารถโหลดประวัติได้ กรุณาตรวจสอบ Firestore Rules หรือ Index</p>';
-        setFirestoreStatus('Firestore: เชื่อมต่อไม่ได้', 'err');
+        console.error('Load records error:', err);
+        if (!quiet) setFirestoreStatus('Firestore: เชื่อมต่อไม่ได้', 'err');
+        return recordsList;
       }
     }
 
-    document.getElementById('btnSaveFirestore')?.addEventListener('click', saveSurveyToFirestore);
-    document.getElementById('btnBottomSaveFirestore')?.addEventListener('click', saveSurveyToFirestore);
+    function selectRecordByIndex(idx) {
+      const api = window.FinancialSurveyApp;
+      if (!api || idx < 0 || idx >= recordsList.length) return;
+      clearTimeout(autoSaveTimer);
+      const chosen = recordsList[idx];
+      isApplyingData = true;
+      api.applySurveyData(chosen.data || {});
+      activeDocId = chosen.id;
+      isApplyingData = false;
+      updateActiveDocLabel();
+      api.showToast(`แสดงข้อมูลของ "${chosen.fullName || chosen.data?.fields?.fullName || chosen.id}" (${idx + 1}/${recordsList.length})`);
+    }
+
+    async function renderHistoryModal() {
+      const api = window.FinancialSurveyApp;
+      updateActiveDocLabel();
+      historyListContainer.innerHTML = '<p class="text-sm text-slate-500 text-center py-6">กำลังดึงข้อมูลจาก Firestore...</p>';
+
+      await fetchRecordsList({ quiet: true });
+
+      if (!recordsList.length) {
+        historyListContainer.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">ยังไม่มีข้อมูลในคอลเลกชัน ${COLLECTION_NAME}</p>`;
+        setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
+        return;
+      }
+
+      historyListContainer.innerHTML = recordsList
+        .map((item, idx) => {
+          const dataObj = item.data || {};
+          const fields = dataObj.fields || {};
+          const name = item.fullName || fields.fullName || 'ไม่ระบุชื่อ-สกุล';
+          const want = item.wantAmount || fields.wantAmount || '-';
+          const need = item.needAmount || fields.needAmount || '-';
+          const updated = item.updatedAt ? new Date(item.updatedAt).toLocaleString('th-TH') : '-';
+          const isCurrent = item.id === activeDocId;
+
+          return `
+            <div class="bg-white border ${isCurrent ? 'border-teal-500 ring-2 ring-teal-200' : 'border-slate-200'} rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-navyDeep">#${idx + 1}</span>
+                  <span class="font-bold text-navyDeep truncate">${escapeHtml(name)}</span>
+                  ${isCurrent ? '<span class="text-[11px] font-semibold text-teal-700">(กำลังเปิดอยู่)</span>' : ''}
+                </div>
+                <p class="text-xs text-slate-500 mt-1">อัปเดต: ${escapeHtml(updated)} | ID: ${escapeHtml(item.id)}</p>
+                <p class="text-xs text-navyDeep mt-0.5">Want: ${escapeHtml(want)} · Need: ${escapeHtml(need)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-load-idx="${idx}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-axaBright hover:bg-axaBlue text-white cursor-pointer">โหลด</button>
+                <button type="button" data-delete-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-crimsonAccent border border-rose-200 cursor-pointer">ลบ</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      historyListContainer.querySelectorAll('[data-load-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-load-idx'));
+          selectRecordByIndex(idx);
+          historyModal.classList.add('hidden');
+          historyModal.classList.remove('flex');
+        });
+      });
+
+      historyListContainer.querySelectorAll('[data-delete-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-delete-id');
+          if (!confirm(`ต้องการลบเอกสาร ${id} ออกจาก Firestore ใช่หรือไม่?`)) return;
+          try {
+            await deleteDoc(doc(db, COLLECTION_NAME, id));
+            if (activeDocId === id) activeDocId = null;
+            if (api) api.showToast('ลบเอกสารออกจาก Firestore เรียบร้อยแล้ว');
+            await renderHistoryModal();
+          } catch (err) {
+            console.error('Delete error:', err);
+            if (api) api.showToast('ลบเอกสารไม่สำเร็จ');
+          }
+        });
+      });
+
+      setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok');
+    }
+
+    btnPrevPerson?.addEventListener('click', () => {
+      if (!recordsList.length) return;
+      const currentIdx = activeDocId ? recordsList.findIndex((r) => r.id === activeDocId) : recordsList.length;
+      const targetIdx = currentIdx <= 0 ? 0 : currentIdx - 1;
+      selectRecordByIndex(targetIdx);
+    });
+
+    btnNextPerson?.addEventListener('click', () => {
+      if (!recordsList.length) return;
+      const currentIdx = activeDocId ? recordsList.findIndex((r) => r.id === activeDocId) : -1;
+      const targetIdx = Math.min(recordsList.length - 1, currentIdx + 1);
+      selectRecordByIndex(targetIdx);
+    });
+
+    document.getElementById('btnRefreshPeople')?.addEventListener('click', async () => {
+      await fetchRecordsList();
+      window.FinancialSurveyApp?.showToast(`อัปเดตรายชื่อแล้ว (${recordsList.length} คน)`);
+    });
+
+    document.getElementById('btnAddNewPerson')?.addEventListener('click', () => {
+      clearTimeout(autoSaveTimer);
+      activeDocId = null;
+      isApplyingData = true;
+      window.FinancialSurveyApp?.resetFormOnly?.();
+      isApplyingData = false;
+      updateActiveDocLabel();
+      window.FinancialSurveyApp?.showToast('เริ่มฟอร์มคนใหม่แล้ว');
+    });
+
+    btnToggleAutoSave?.addEventListener('click', () => {
+      autoSaveEnabled = !autoSaveEnabled;
+      renderAutoSaveToggle();
+      if (!autoSaveEnabled) clearTimeout(autoSaveTimer);
+      window.FinancialSurveyApp?.showToast(autoSaveEnabled ? 'เปิด Auto-Save ขึ้น Firestore แล้ว' : 'ปิด Auto-Save ขึ้น Firestore แล้ว');
+    });
+
+    document.getElementById('btnSaveFirestore')?.addEventListener('click', () => saveSurveyToFirestore({ silent: false }));
+    document.getElementById('btnBottomSaveFirestore')?.addEventListener('click', () => saveSurveyToFirestore({ silent: false }));
 
     document.getElementById('btnOpenHistory')?.addEventListener('click', async () => {
       historyModal.classList.remove('hidden');
       historyModal.classList.add('flex');
-      await loadHistoryFromFirestore();
+      await renderHistoryModal();
     });
 
     document.getElementById('btnCloseHistoryModal')?.addEventListener('click', () => {
@@ -1055,15 +1232,19 @@
     });
 
     document.getElementById('btnNewDocMode')?.addEventListener('click', () => {
+      clearTimeout(autoSaveTimer);
       activeDocId = null;
       updateActiveDocLabel();
-      const api = getSurveyApi();
-      if (api) api.showToast('เปลี่ยนเป็นโหมดสร้างเอกสารใหม่');
+      window.FinancialSurveyApp?.showToast('เปลี่ยนเป็นโหมดสร้างเอกสารใหม่');
     });
 
-    getDocs(query(surveysCol, limit(1)))
-      .then(() => setFirestoreStatus('Firestore: พร้อมใช้งาน', 'ok'))
-      .catch(() => setFirestoreStatus('Firestore: ตรวจ Rules', 'err'));
+    window.A01FirestoreHooks = {
+      scheduleAutoSave,
+      refreshLabels: updateActiveDocLabel,
+    };
+
+    renderAutoSaveToggle();
+    fetchRecordsList().then(() => updateActiveDocLabel());
   </script>
 
   <script>
@@ -1109,6 +1290,12 @@
         }, 2800);
       }
 
+      function notifyChange() {
+        saveToLocalStorage();
+        window.A01FirestoreHooks?.refreshLabels?.();
+        window.A01FirestoreHooks?.scheduleAutoSave?.();
+      }
+
       function parseNum(val) {
         const cleaned = String(val || '').replace(/[^0-9.-]/g, '');
         const num = parseFloat(cleaned);
@@ -1124,7 +1311,7 @@
         field.addEventListener('blur', () => {
           const parsed = parseNum(field.value);
           if (field.value.trim() !== '' && parsed > 0) field.value = formatNum(parsed);
-          saveToLocalStorage();
+          notifyChange();
         });
       });
 
@@ -1136,7 +1323,7 @@
           if (state.pillars.has(pillarKey)) state.pillars.delete(pillarKey);
           else state.pillars.add(pillarKey);
           renderPillars();
-          saveToLocalStorage();
+          notifyChange();
         }
 
         card.addEventListener('click', (e) => {
@@ -1160,7 +1347,7 @@
             state.pillarNumbers[pillarKey] = digitsOnly;
             if (digitsOnly !== '') state.pillars.add(pillarKey);
             renderPillars();
-            saveToLocalStorage();
+            notifyChange();
           });
         }
       });
@@ -1184,7 +1371,7 @@
             const clickedVal = btn.getAttribute('data-value');
             state.importance[qKey] = state.importance[qKey] === clickedVal ? null : clickedVal;
             renderImportance(qKey);
-            saveToLocalStorage();
+            notifyChange();
           });
         });
       });
@@ -1220,19 +1407,19 @@
       [haveInsuranceEl, haveAssetsEl, wantAmountEl].forEach((el) => {
         el.addEventListener('input', () => {
           recalculateTotals(false);
-          saveToLocalStorage();
+          notifyChange();
         });
       });
 
       haveTotalEl.addEventListener('input', () => {
         state.manualTotalOverride = haveTotalEl.value.trim() !== '';
         recalculateTotals(false);
-        saveToLocalStorage();
+        notifyChange();
       });
 
       needAmountEl.addEventListener('input', () => {
         state.manualNeedOverride = needAmountEl.value.trim() !== '';
-        saveToLocalStorage();
+        notifyChange();
       });
 
       document.getElementById('btnCalcReserveToWant').addEventListener('click', () => {
@@ -1246,7 +1433,7 @@
         wantAmountEl.value = formatNum(reserveNeeded);
         state.manualNeedOverride = false;
         recalculateTotals(true);
-        saveToLocalStorage();
+        notifyChange();
         showToast(`คำนวณเงินสำรองที่ต้องการ: ${formatNum(reserveNeeded)} บาท`);
       });
 
@@ -1263,7 +1450,7 @@
         state.manualTotalOverride = false;
         state.manualNeedOverride = false;
         recalculateTotals(true);
-        saveToLocalStorage();
+        notifyChange();
         showToast('คำนวณยอดรวมและส่วนต่างเป้าหมายเรียบร้อยแล้ว');
       });
 
@@ -1358,11 +1545,8 @@
         const srcCards = sourceRoot.querySelectorAll('.pillar-card');
         const dstCards = cloneRoot.querySelectorAll('.pillar-card');
         srcCards.forEach((src, i) => {
-          if (dstCards[i]) {
-            dstCards[i].classList.toggle('is-selected', src.classList.contains('is-selected'));
-          }
+          if (dstCards[i]) dstCards[i].classList.toggle('is-selected', src.classList.contains('is-selected'));
         });
-
         const srcGroups = sourceRoot.querySelectorAll('[data-question]');
         const dstGroups = cloneRoot.querySelectorAll('[data-question]');
         srcGroups.forEach((srcGroup, i) => {
@@ -1380,10 +1564,8 @@
         const rect = el.getBoundingClientRect();
         const width = Math.ceil(rect.width);
         const height = Math.ceil(rect.height);
-
         const clone = el.cloneNode(true);
         syncCloneVisualState(el, clone);
-
         const origInputs = Array.from(el.querySelectorAll('input, textarea'));
         const cloneInputs = Array.from(clone.querySelectorAll('input, textarea'));
         origInputs.forEach((src, i) => {
@@ -1397,43 +1579,23 @@
           div.style.fontFamily = cs.fontFamily;
           div.style.fontSize = cs.fontSize;
           div.style.fontWeight = cs.fontWeight;
-          div.style.color = src.closest('.pillar-card.is-selected') && src.classList.contains('pillar-circle-input')
-            ? '#ffffff'
-            : cs.color;
+          div.style.color = src.closest('.pillar-card.is-selected') && src.classList.contains('pillar-circle-input') ? '#ffffff' : cs.color;
           div.style.textAlign = cs.textAlign;
           div.style.borderBottom = cs.borderBottom;
           div.style.padding = cs.padding;
           div.style.display = 'flex';
           div.style.alignItems = dst.tagName.toLowerCase() === 'textarea' ? 'flex-start' : 'center';
-          div.style.justifyContent =
-            cs.textAlign === 'right' ? 'flex-end' : cs.textAlign === 'center' ? 'center' : 'flex-start';
+          div.style.justifyContent = cs.textAlign === 'right' ? 'flex-end' : cs.textAlign === 'center' ? 'center' : 'flex-start';
           div.style.boxSizing = 'border-box';
           div.style.lineHeight = '1.35';
           dst.replaceWith(div);
         });
-
         clone.querySelectorAll('.no-print').forEach((n) => n.remove());
-
-        const styleTags = Array.from(document.querySelectorAll('style'))
-          .map((s) => `<style>${s.textContent}</style>`)
-          .join('');
-
-        const xhtml = `
-          <div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;background:#e4f0fc;">
-            ${styleTags}
-            ${clone.outerHTML}
-          </div>
-        `;
-
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-            <foreignObject width="100%" height="100%">${xhtml}</foreignObject>
-          </svg>
-        `;
-
+        const styleTags = Array.from(document.querySelectorAll('style')).map((s) => `<style>${s.textContent}</style>`).join('');
+        const xhtml = `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;background:#e4f0fc;">${styleTags}${clone.outerHTML}</div>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
         const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-
         try {
           const img = new Image();
           img.decoding = 'async';
@@ -1442,7 +1604,6 @@
             img.onerror = reject;
             img.src = url;
           });
-
           const canvas = document.createElement('canvas');
           canvas.width = Math.round(width * scale);
           canvas.height = Math.round(height * scale);
@@ -1450,7 +1611,6 @@
           ctx.fillStyle = '#e4f0fc';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
           const sample = ctx.getImageData(Math.floor(canvas.width / 2), 20, 1, 1).data;
           if (sample[3] === 0) throw new Error('Empty foreignObject canvas');
           return canvas;
@@ -1461,44 +1621,35 @@
 
       async function captureSurveySheetCanvas(scale = 2.2) {
         const sheetEl = document.getElementById('financialSurveyForm');
-
         try {
           return await renderElementViaSvgForeignObject(sheetEl, Math.min(2, scale));
         } catch (_) {}
-
         const controls = Array.from(sheetEl.querySelectorAll('input, textarea'));
         const replacements = [];
-
         sheetEl.classList.add('is-capturing-sheet');
-
         controls.forEach((ctrl) => {
           const typeAttr = (ctrl.getAttribute('type') || '').toLowerCase();
           if (typeAttr === 'hidden' || typeAttr === 'checkbox' || typeAttr === 'radio') return;
           const rect = ctrl.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) return;
-
           const computed = window.getComputedStyle(ctrl);
           const hasValue = String(ctrl.value || '').trim().length > 0;
           const box = document.createElement('div');
           box.className = 'snapshot-field-box';
-
           const textSpan = document.createElement('span');
           textSpan.textContent = hasValue ? String(ctrl.value) : '';
           textSpan.style.display = 'inline-block';
           textSpan.style.lineHeight = '1.3';
           box.appendChild(textSpan);
-
           const isTextarea = ctrl.tagName.toLowerCase() === 'textarea';
           const isLineInput = ctrl.classList.contains('line-input');
           const isGoalInput = ctrl.classList.contains('goal-pill-input');
           const isPillarInput = ctrl.classList.contains('pillar-circle-input');
-
           box.style.width = `${rect.width}px`;
           box.style.height = `${rect.height}px`;
           box.style.fontSize = computed.fontSize;
           box.style.fontWeight = hasValue ? (isGoalInput ? '700' : '600') : '400';
           box.style.textAlign = computed.textAlign || 'left';
-
           if (isPillarInput) {
             const isSelected = Boolean(ctrl.closest('.pillar-card')?.classList.contains('is-selected'));
             box.style.justifyContent = 'center';
@@ -1522,14 +1673,11 @@
             box.style.alignItems = 'center';
             box.style.justifyContent = computed.textAlign === 'right' ? 'flex-end' : 'flex-start';
           }
-
           ctrl.style.display = 'none';
           ctrl.parentNode.insertBefore(box, ctrl.nextSibling);
           replacements.push({ ctrl, box });
         });
-
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
         try {
           return await window.html2canvas(sheetEl, {
             scale,
@@ -1599,7 +1747,6 @@
           const printableHeightMm = pageHeightMm - marginMm * 2;
           const pxPerMm = canvas.width / printableWidthMm;
           const pageHeightPx = Math.floor(printableHeightMm * pxPerMm);
-
           let renderedHeightPx = 0;
           let pageIndex = 0;
           while (renderedHeightPx < canvas.height) {
@@ -1616,7 +1763,6 @@
             renderedHeightPx += sliceHeightPx;
             pageIndex += 1;
           }
-
           const fileName = `${buildExportBaseName()}.pdf`;
           pdf.save(fileName);
           showToast(`ดาวน์โหลด "${fileName}" เรียบร้อยแล้ว`);
@@ -1631,7 +1777,7 @@
       ['btnSavePng', 'btnBottomSavePng'].forEach((id) => document.getElementById(id)?.addEventListener('click', handleSaveAsPng));
       ['btnSavePdfFile', 'btnBottomSavePdf'].forEach((id) => document.getElementById(id)?.addEventListener('click', handleSaveAsPdf));
 
-      document.getElementById('btnResetForm').addEventListener('click', () => {
+      function resetFormOnly() {
         form.reset();
         state.pillars.clear();
         state.pillarNumbers = { life: '', medical: '', critical: '', retirement: '' };
@@ -1641,7 +1787,13 @@
         state.createdAt = new Date().toISOString();
         renderPillars();
         ['q1', 'q2', 'q3', 'q4'].forEach(renderImportance);
+        saveToLocalStorage();
+      }
+
+      document.getElementById('btnResetForm').addEventListener('click', () => {
+        resetFormOnly();
         try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        window.A01FirestoreHooks?.refreshLabels?.();
         showToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
       });
 
@@ -1699,9 +1851,10 @@
         showToast,
         serializeSurveyData,
         applySurveyData,
+        resetFormOnly,
       };
 
-      form.querySelectorAll('input, textarea').forEach((el) => el.addEventListener('input', saveToLocalStorage));
+      form.querySelectorAll('input, textarea').forEach((el) => el.addEventListener('input', notifyChange));
       loadFromLocalStorage();
     })();
   </script>
